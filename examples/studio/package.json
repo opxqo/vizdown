@@ -1,0 +1,27 @@
+{
+  "name": "@vizdown/studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Vizdown Studio: Golden Benchmark streaming player, Editorial Component Gallery, and Live Hybrid Playground/Chat.",
+  "scripts": {
+    "dev": "vite --port 4173",
+    "build": "tsc -p tsconfig.json --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@openuidev/intelligent-ui-library": "^0.0.5",
+    "@openuidev/react-lang": "^1.3.0",
+    "@vizdown/react": "workspace:*",
+    "@vizdown/skills": "workspace:*",
+    "@vizdown/spec": "workspace:*",
+    "lucide-react": "^0.562.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.4.1",
+    "vite": "^6.3.5"
+  }
+}

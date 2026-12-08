@@ -1,0 +1,24 @@
+{
+  "name": "vizdown-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Streaming visual Markdown & editorial infographic primitives for AI harnesses (Frontend Renderer + Protocol Spec + Agent Skills), built atop OpenUI.",
+  "license": "MIT",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @vizdown/studio dev",
+    "build": "pnpm --filter @vizdown/spec build && pnpm --filter @vizdown/react build && pnpm --filter @vizdown/skills build && pnpm --filter @vizdown/studio build",
+    "test": "vitest run",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.1"
+  }
+}

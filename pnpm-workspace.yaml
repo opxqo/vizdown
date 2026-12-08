@@ -1,0 +1,8 @@
+packages:
+  - "packages/*"
+  - "examples/*"
+allowBuilds:
+  '@openuidev/lang-core': false
+  esbuild: true
+minimumReleaseAgeExclude:
+  - '@openuidev/intelligent-ui-library@0.0.5'

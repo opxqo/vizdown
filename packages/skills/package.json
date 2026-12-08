@@ -1,0 +1,24 @@
+{
+  "name": "@vizdown/skills",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Agent Skills and lean prompt builders teaching LLMs (DeepSeek, pi, Claude, Qwen, etc.) to emit restrained Vizdown visual blocks.",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "vizdown-editorial"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@vizdown/spec": "workspace:*"
+  }
+}

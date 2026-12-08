@@ -1,0 +1,35 @@
+{
+  "name": "@vizdown/react",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Editorial-grade streaming visual Markdown and infographic UI primitives for React and AI chat harnesses, built on OpenUI & Streamdown.",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./src/styles/vizdown.css"
+  },
+  "files": ["dist", "src/styles"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@openuidev/intelligent-ui-library": "^0.0.5",
+    "@openuidev/lang-core": "^1.3.0",
+    "@openuidev/react-lang": "^1.3.0",
+    "@vizdown/spec": "workspace:*",
+    "lucide-react": "^0.562.0",
+    "streamdown": "^2.8.1",
+    "zod": "^4.0.0"
+  },
+  "peerDependencies": {
+    "react": "^18.3.1 || ^19.0.0",
+    "react-dom": "^18.3.1 || ^19.0.0"
+  }
+}
