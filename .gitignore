@@ -23,3 +23,7 @@ build/
 .env
 .env.local
 .env.*.local
+
+# Third-party reference checkouts (read-only, see docs/research/references.md)
+references/*
+!references/README.md
