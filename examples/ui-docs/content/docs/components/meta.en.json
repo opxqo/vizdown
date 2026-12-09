@@ -1,0 +1,12 @@
+{
+  "title": "Built-in components",
+  "defaultOpen": true,
+  "pages": [
+    "layout",
+    "text",
+    "inputs",
+    "media-data",
+    "play",
+    "drawing"
+  ]
+}

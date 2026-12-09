@@ -1,0 +1,26 @@
+---
+title: Media and data components
+description: Chart (bar / line / area / pie / donut / scatter), Table, Image, Icon, YouTube.
+---
+
+## Components
+
+| Component | Signature and purpose |
+| :--- | :--- |
+| `Chart` | `Chart(type: "bar"\|"line"\|"area"\|"pie"\|"donut"\|"scatter", data, x?, series?, format?, stacked?, height?)` — the full set of built-in charts |
+| `Table` | `Table(columns, rows)` — number columns align right; cells can hold any component such as `Badge` |
+| `Image` | `Image(src, alt, aspectRatio?, radius?, fit?)` — graceful placeholder for broken links |
+| `Icon` | `Icon(name, size?, color?)` — renders any Lucide icon by name |
+| `YouTube` | `YouTube(video, title?)` — embedded YouTube player |
+
+## Charts (switch between bar, line and area; plus pie, donut and scatter)
+
+<OpenUIPreview id="chart" />
+
+## Table (component cells, right-aligned numbers)
+
+<OpenUIPreview id="table" />
+
+## Images and icons
+
+<OpenUIPreview id="images" />

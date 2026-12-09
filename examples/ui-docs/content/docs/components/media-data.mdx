@@ -1,0 +1,26 @@
+---
+title: 数据与媒体组件
+description: 包含 Chart（柱状 / 折线 / 面积 / 饼图 / 环形图 / 散点图）、Table、Image、Icon、YouTube。
+---
+
+## 组件清单
+
+| 组件 | 签名与用途 |
+| :--- | :--- |
+| `Chart` | `Chart(type: "bar"\|"line"\|"area"\|"pie"\|"donut"\|"scatter", data, x?, series?, format?, stacked?, height?)` — 全系列内置数据图表 |
+| `Table` | `Table(columns, rows)` — 数字列自动右对齐，单元格支持嵌套 `Badge` 等任意组件 |
+| `Image` | `Image(src, alt, aspectRatio?, radius?, fit?)` — 自动处理失效链接的优雅占位 |
+| `Icon` | `Icon(name, size?, color?)` — 基于 Lucide 图标名按需渲染 |
+| `YouTube` | `YouTube(video, title?)` — 嵌入式 YouTube 视频播放 |
+
+## 图表（可切换柱状、折线、面积，另有饼图、环形图、散点图）
+
+<OpenUIPreview id="chart" />
+
+## 表格（单元格可嵌套组件，数字右对齐）
+
+<OpenUIPreview id="table" />
+
+## 图片与图标
+
+<OpenUIPreview id="images" />

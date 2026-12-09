@@ -1,0 +1,13 @@
+{
+  "title": "交互式数据图表",
+  "defaultOpen": false,
+  "pages": [
+    "index",
+    "native",
+    "statistical",
+    "business",
+    "multidimensional",
+    "scientific",
+    "interactive"
+  ]
+}

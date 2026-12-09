@@ -2,21 +2,18 @@ import react from "@vitejs/plugin-react";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, loadEnv, type Plugin } from "vite";
+import { getVizdownEditorialPrompt } from "@vizdown/skills";
 
 const studioDir = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(studioDir, "../..");
 
-interface ChatMessageInput {
-  role: "system" | "user" | "assistant";
-  content: string;
+interface IncomingMessage {
+  role?: unknown;
+  content?: unknown;
 }
 
 interface ChatRequestBody {
-  messages?: ChatMessageInput[];
-  systemPrompt?: string;
-  apiKey?: string;
-  baseUrl?: string;
-  model?: string;
+  messages?: unknown;
 }
 
 function readJsonBody(req: NodeJS.ReadableStream): Promise<ChatRequestBody> {
@@ -37,13 +34,40 @@ function readJsonBody(req: NodeJS.ReadableStream): Promise<ChatRequestBody> {
   });
 }
 
+function normalizeMessages(raw: unknown): Array<{ role: "user" | "assistant"; content: string }> {
+  if (!Array.isArray(raw)) return [];
+  const out: Array<{ role: "user" | "assistant"; content: string }> = [];
+  for (const item of raw as IncomingMessage[]) {
+    if (!item || typeof item !== "object") continue;
+    const { role, content } = item;
+    if (role !== "user" && role !== "assistant") continue;
+    const text =
+      typeof content === "string"
+        ? content
+        : Array.isArray(content)
+          ? content
+              .map((part) => (part && typeof part === "object" && typeof (part as { text?: unknown }).text === "string" ? (part as { text: string }).text : ""))
+              .join("")
+          : "";
+    if (text) out.push({ role, content: text });
+  }
+  return out.slice(-60);
+}
+
+/**
+ * Relays OpenAI-compatible Chat Completions (DeepSeek / OpenRouter / Ollama)
+ * as OpenAI Responses SSE events so `@openuidev/react-ui`'s `openAIResponsesAdapter()`
+ * consumes the stream natively without altering the original AgentInterface UI.
+ */
 function vizdownChatApiPlugin(): Plugin {
+  const systemPrompt = getVizdownEditorialPrompt();
+
   const getServerEnv = () => {
     const rootEnv = loadEnv("development", repoRoot, "");
     const localEnv = loadEnv("development", studioDir, "");
     const merged = { ...rootEnv, ...localEnv, ...process.env };
     const apiKey = merged.DEEPSEEK_API_KEY || merged.LLM_API_KEY || "";
-    const baseUrl = merged.LLM_BASE_URL || merged.DEEPSEEK_BASE_URL || "https://api.deepseek.com/v1";
+    const baseUrl = (merged.LLM_BASE_URL || merged.DEEPSEEK_BASE_URL || "https://api.deepseek.com/v1").replace(/\/+$/, "");
     const model = merged.LLM_MODEL || merged.DEEPSEEK_MODEL || "deepseek-chat";
     return { apiKey, baseUrl, model };
   };
@@ -68,52 +92,33 @@ function vizdownChatApiPlugin(): Plugin {
         if (req.method !== "POST") {
           res.statusCode = 405;
           res.setHeader("Content-Type", "application/json");
-          res.end(JSON.stringify({ error: "Method not allowed" }));
+          res.end(JSON.stringify({ error: { message: "Method not allowed" } }));
           return;
         }
 
         const cfg = getServerEnv();
+        if (!cfg.apiKey) {
+          res.statusCode = 500;
+          res.setHeader("Content-Type", "application/json");
+          res.end(JSON.stringify({ error: { message: "DEEPSEEK_API_KEY is not set in .env.local" } }));
+          return;
+        }
+
         let body: ChatRequestBody;
         try {
           body = await readJsonBody(req);
         } catch {
           res.statusCode = 400;
           res.setHeader("Content-Type", "application/json");
-          res.end(JSON.stringify({ error: "Invalid JSON body" }));
+          res.end(JSON.stringify({ error: { message: "Invalid JSON body" } }));
           return;
         }
 
-        const apiKey = (body.apiKey || cfg.apiKey || "").trim();
-        const baseUrl = (body.baseUrl || cfg.baseUrl || "https://api.deepseek.com/v1").trim().replace(/\/+$/, "");
-        const model = (body.model || cfg.model || "deepseek-chat").trim();
-
-        if (!apiKey) {
+        const history = normalizeMessages(body.messages);
+        if (history.length === 0) {
           res.statusCode = 400;
           res.setHeader("Content-Type", "application/json");
-          res.end(
-            JSON.stringify({
-              error: "Missing API Key. Set DEEPSEEK_API_KEY in .env.local or configure it in Studio Settings.",
-            }),
-          );
-          return;
-        }
-
-        const messages: ChatMessageInput[] = [];
-        if (body.systemPrompt?.trim()) {
-          messages.push({ role: "system", content: body.systemPrompt.trim() });
-        }
-        if (Array.isArray(body.messages)) {
-          for (const m of body.messages) {
-            if ((m.role === "user" || m.role === "assistant") && typeof m.content === "string") {
-              messages.push({ role: m.role, content: m.content });
-            }
-          }
-        }
-
-        if (messages.length === 0) {
-          res.statusCode = 400;
-          res.setHeader("Content-Type", "application/json");
-          res.end(JSON.stringify({ error: "messages must be a non-empty array" }));
+          res.end(JSON.stringify({ error: { message: "messages must be a non-empty array" } }));
           return;
         }
 
@@ -121,15 +126,15 @@ function vizdownChatApiPlugin(): Plugin {
         req.on("close", () => abortController.abort());
 
         try {
-          const upstream = await fetch(`${baseUrl}/chat/completions`, {
+          const upstream = await fetch(`${cfg.baseUrl}/chat/completions`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
-              Authorization: `Bearer ${apiKey}`,
+              Authorization: `Bearer ${cfg.apiKey}`,
             },
             body: JSON.stringify({
-              model,
-              messages,
+              model: cfg.model,
+              messages: [{ role: "system", content: systemPrompt }, ...history],
               stream: true,
             }),
             signal: abortController.signal,
@@ -139,7 +144,7 @@ function vizdownChatApiPlugin(): Plugin {
             const errText = await upstream.text().catch(() => upstream.statusText);
             res.statusCode = upstream.status || 502;
             res.setHeader("Content-Type", "application/json");
-            res.end(JSON.stringify({ error: errText || `Upstream HTTP ${upstream.status}` }));
+            res.end(JSON.stringify({ error: { message: errText || `Upstream HTTP ${upstream.status}` } }));
             return;
           }
 
@@ -148,26 +153,81 @@ function vizdownChatApiPlugin(): Plugin {
           res.setHeader("Cache-Control", "no-cache, no-transform");
           res.setHeader("Connection", "keep-alive");
 
+          const sendEvent = (evt: unknown) => {
+            res.write(`data: ${JSON.stringify(evt)}\n\n`);
+          };
+
+          const msgId = `msg_${Date.now()}`;
+          sendEvent({
+            type: "response.output_item.added",
+            item: { id: msgId, type: "message", role: "assistant", content: [], status: "in_progress" },
+            output_index: 0,
+          });
+
           const reader = upstream.body.getReader();
           const decoder = new TextDecoder();
+          let buffer = "";
+          let fullText = "";
+
           while (true) {
             const { value, done } = await reader.read();
             if (done) break;
-            res.write(decoder.decode(value, { stream: true }));
+            buffer += decoder.decode(value, { stream: true });
+
+            let newlineIndex: number;
+            while ((newlineIndex = buffer.indexOf("\n")) !== -1) {
+              const line = buffer.slice(0, newlineIndex).trim();
+              buffer = buffer.slice(newlineIndex + 1);
+              if (!line || !line.startsWith("data:")) continue;
+              const payload = line.slice(5).trim();
+              if (payload === "[DONE]") continue;
+              try {
+                const json = JSON.parse(payload) as {
+                  choices?: Array<{ delta?: { content?: string | null } }>;
+                };
+                const delta = json.choices?.[0]?.delta?.content;
+                if (delta) {
+                  fullText += delta;
+                  sendEvent({
+                    type: "response.output_text.delta",
+                    item_id: msgId,
+                    output_index: 0,
+                    content_index: 0,
+                    delta,
+                  });
+                }
+              } catch {
+                // ignore non-JSON keepalive lines
+              }
+            }
           }
+
+          sendEvent({
+            type: "response.output_text.done",
+            item_id: msgId,
+            output_index: 0,
+            content_index: 0,
+            text: fullText,
+          });
+          sendEvent({ type: "response.completed" });
           res.end();
         } catch (err) {
           if (abortController.signal.aborted) {
             res.end();
             return;
           }
-          res.statusCode = 502;
-          res.setHeader("Content-Type", "application/json");
-          res.end(
-            JSON.stringify({
-              error: err instanceof Error ? err.message : "Failed to connect to upstream LLM endpoint",
-            }),
-          );
+          if (!res.headersSent) {
+            res.statusCode = 502;
+            res.setHeader("Content-Type", "application/json");
+            res.end(
+              JSON.stringify({
+                error: { message: err instanceof Error ? err.message : "Upstream error" },
+              }),
+            );
+          } else {
+            res.write(`data: ${JSON.stringify({ type: "error", message: "Stream interrupted" })}\n\n`);
+            res.end();
+          }
         }
       });
     },

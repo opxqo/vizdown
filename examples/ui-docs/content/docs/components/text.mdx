@@ -1,0 +1,29 @@
+---
+title: 文本与排版组件
+description: 包含 Title、Text、Caption、Label、Badge、Link、List、ListItem、Markdown、Quote、Code、Math。
+---
+
+## 组件清单
+
+| 组件 | 签名与用途 |
+| :--- | :--- |
+| `Title` | `Title(text, size?: "sm"\|"md"\|"lg"\|"xl"\|"2xl"\|"3xl", color?)` — 标题与大字数字 |
+| `Text` | `Text(text: string \| Node[], size?, color?, weight?, italic?, lineThrough?, tabularNums?, maxLines?)` — 支持行内粗体/斜体/代码/链接，或混排内联组件 |
+| `Caption` / `Label` | 弱化说明文字 / 字段标签 |
+| `Badge` | `Badge(text, color?, icon?)` — 语义色胶囊标签 |
+| `Link` | `Link(text, url)` — 安全外链（自动拦截 `javascript:` 等非法协议） |
+| `List` / `ListItem` | 支持项目符号、编号、自定义文字标记以及 `timeline: true` 时间轴连线 |
+| `Markdown` | 完整 Markdown 段落、列表、引用与表格 |
+| `Quote` / `Code` / `Math` | 带侧边线的引用块、带复制按钮的代码块、KaTeX 数学公式 |
+
+## 标题、正文、徽标、链接与 Markdown
+
+<OpenUIPreview id="text" />
+
+## 列表与时间轴
+
+<OpenUIPreview id="lists" />
+
+## 引用、代码、公式与行内组件混排
+
+<OpenUIPreview id="richText" />

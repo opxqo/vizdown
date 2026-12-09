@@ -1,0 +1,12 @@
+{
+  "title": "Mermaid 图表",
+  "defaultOpen": false,
+  "pages": [
+    "index",
+    "flow",
+    "engineering",
+    "knowledge",
+    "data",
+    "infrastructure"
+  ]
+}

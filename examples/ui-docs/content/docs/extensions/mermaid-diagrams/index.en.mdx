@@ -1,0 +1,37 @@
+---
+title: Overview & Themes
+description: Declarative Mermaid 12.x diagram suite featuring a 1:1 ChatGPT deep-blue rounded theme, 8 visual styles, and streaming-safe rendering.
+---
+
+## Role & Positioning
+
+While Semantic Diagrams focus on bespoke editorial infographics compiled from structured JSON specs, the **Mermaid Diagrams** suite wraps the official `mermaid` 12.4.1 engine in a unified `MermaidDiagram(code, options?)` component tailored for engineering diagrams, complex workflows, sequence charts, UML, C4 models, and standard Markdown compatibility:
+
+1. **Zero-Friction Declarative DSL**: Accepts standard Mermaid syntax natively understood by every major LLM.
+2. **1:1 ChatGPT Native Theme + 8 Visual Styles**: Defaults to ChatGPT's signature rounded deep-blue nodes and pill edge labels, alongside official Default, Dark, Forest, Neutral, Hand-drawn, Neo, and Tech Minimal presets.
+3. **Streaming-Safe & Interactive**: Retains the last valid SVG while incomplete syntax streams in (zero blank flashes or red error bombs), with built-in zoom controls and one-click code copy.
+
+```js
+root = MermaidDiagram(code, options)
+```
+
+| Prop | Purpose | Details |
+|---|---|---|
+| `code` | Mermaid DSL source | Supports flowchart, sequenceDiagram, classDiagram, erDiagram, C4, gantt, sankey, radar, architecture, etc. |
+| `options.theme` | Theme preset | `chatgpt` (default), `default`, `dark`, `forest`, `neutral`, `tech` |
+| `options.look` | Rendering look | `classic`, `handDrawn` (rough sketch), or `neo` (modern depth) |
+| `options.title` / `caption` | Labels | Optional header label and explanatory footer caption |
+
+## Visual Themes Gallery
+
+All 8 previews below render the exact same Mermaid flowchart while switching only `theme` and `look`:
+
+<MermaidThemesGallery />
+
+## Diagram Categories
+
+- **[Flow & Sequence](/en/docs/extensions/mermaid-diagrams/flow)**: 01–07 (Flowchart, Horizontal Flowchart, Subgraph, Sequence, Advanced Sequence, State Machine, DAG)
+- **[Engineering & Modeling](/en/docs/extensions/mermaid-diagrams/engineering)**: 08–14 (UML Class, ER Diagram, Requirement, Git Graph, C4 Context / Container / Deployment)
+- **[Knowledge & Planning](/en/docs/extensions/mermaid-diagrams/knowledge)**: 15–19 (Mindmap, Timeline, Gantt, User Journey, Kanban)
+- **[Data & Charts](/en/docs/extensions/mermaid-diagrams/data)**: 20–26 (Pie, XY Bar, Combined XY, Quadrant, Sankey, Radar, Treemap)
+- **[Infrastructure & Advanced](/en/docs/extensions/mermaid-diagrams/infrastructure)**: 27–30 (Cloud Architecture, Ishikawa Diagram, Packet Diagram, Unified Multi-Engine Architecture)

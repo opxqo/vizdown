@@ -1,0 +1,20 @@
+---
+title: Drawing and HTML sandbox
+description: Svg vector primitives with expression-driven transforms, and HtmlView sandboxed interactive pages.
+---
+
+## Components
+
+| Component | Signature and purpose |
+| :--- | :--- |
+| `Svg` / `G` | Vector canvas and groups; `transform` can be computed from expressions such as `rotate(...)` or `translate(...)` |
+| Shapes | `Circle`, `Ellipse`, `Rect`, `Line`, `Path`, `Polyline`, `Polygon`, `SvgText` |
+| `HtmlView` | `HtmlView(html, height?, title?)` — runs custom HTML / Canvas apps or small games in a sandboxed iframe |
+
+## Vector shapes driven by a slider
+
+<OpenUIPreview id="svg" />
+
+## A sandboxed Canvas example
+
+<OpenUIPreview id="html" />

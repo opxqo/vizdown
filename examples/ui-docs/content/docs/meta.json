@@ -1,0 +1,10 @@
+{
+  "title": "组件文档",
+  "pages": [
+    "index",
+    "composition",
+    "---组件分类---",
+    "components",
+    "extensions"
+  ]
+}

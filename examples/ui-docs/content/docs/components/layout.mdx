@@ -1,0 +1,29 @@
+---
+title: 布局组件
+description: 包含 Col、Row、Box、Grid、Card、Carousel、Popover、Divider、Spacer。
+---
+
+## 组件清单
+
+| 组件 | 签名与用途 |
+| :--- | :--- |
+| `Col` | `Col(children, gap?, align?)` — 纵向布局；省略 `gap` 时按文章节奏排布块间距 |
+| `Row` | `Row(children, gap?, align?, justify?, wrap?)` — 横向布局，默认垂直居中 |
+| `Box` | `Box(children?, direction?, gap?, padding?, background?, radius?, border?, width?, height?, flex?, align?, justify?, wrap?)` — 通用弹性容器，支持语义色、十六进制色与裁剪圆角 |
+| `Grid` | `Grid(children, columns?, minChildWidth?, gap?)` — 1–12 等宽网格，窄屏自动折行 |
+| `Card` | `Card(children, variant?: "outline" \| "soft", gap?, padding?)` — 描边或柔底色分组面板 |
+| `Carousel` | `Carousel(children, itemWidth?, gap?)` — 横向吸附滚动条 |
+| `Popover` | `Popover(trigger, content)` — 点击展开浮层说明 |
+| `Divider` / `Spacer` | 细分割线 / 弹性留白占位 |
+
+## 基础布局组合（Grid、Card、Box、Spacer、Divider）
+
+<OpenUIPreview id="layout" />
+
+## 横向轮播与浮层说明（Carousel、Popover）
+
+<OpenUIPreview id="popover" />
+
+## 用 Grid、Box 和 `@MixColor` 做热力图
+
+<OpenUIPreview id="heatmap" />

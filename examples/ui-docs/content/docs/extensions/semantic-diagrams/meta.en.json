@@ -1,0 +1,13 @@
+{
+  "title": "Semantic Diagrams",
+  "defaultOpen": true,
+  "pages": [
+    "index",
+    "studio",
+    "architecture",
+    "workflow",
+    "structure",
+    "algorithms",
+    "analytics"
+  ]
+}

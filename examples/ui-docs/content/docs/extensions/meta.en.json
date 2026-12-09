@@ -1,0 +1,9 @@
+{
+  "title": "Extensions",
+  "defaultOpen": true,
+  "pages": [
+    "semantic-diagrams",
+    "mermaid-diagrams",
+    "interactive-charts"
+  ]
+}

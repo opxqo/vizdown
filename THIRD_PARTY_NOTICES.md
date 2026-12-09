@@ -1,16 +1,12 @@
-# Third-party notices
+# Third-Party Notices
 
-<!-- 每复制一份第三方代码，在这里加一节：来源项目、提交、复制到了哪些路径、许可全文。
-     改编的内容（提示词、模板、技能）也登记来源。下面是一节的格式示例，第一次登记时替换掉。 -->
+Vizdown incorporates or adapts code and assets from the following open-source projects:
 
-## <project-name>
-
-`<path/in/this/project>` is derived from [<owner>/<repo>](https://github.com/<owner>/<repo>), commit `<full-sha>` (`<short-sha>`, <tag>).
-
-`<another/path>` is adapted from `<path/in/upstream>` in the same repository and commit.
-
-The original <MIT> license is reproduced in full below<, and preserved in `<path>/LICENSE`>.
-
-```text
-<license text>
-```
+## Open Intelligent UI (`thesysdev/open-intelligent-ui`)
+- Repository: https://github.com/thesysdev/open-intelligent-ui
+- License: MIT License — Copyright (c) 2026 Thesys Inc.
+- Used/Adapted in `examples/studio`:
+  - `public/shiro-face.svg`, `public/shiro-woodworker.svg`
+  - `src/lib/chat-storage.tsx` (localStorage thread/message persistence adapter for `@openuidev/react-ui`)
+  - `src/App.tsx` & `src/globals.css` (`@openuidev/react-ui` `<AgentInterface />` portal layout)
+  - `vite.config.ts` SSE Responses-event relay pattern (`asResponsesEvents`)

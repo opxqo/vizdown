@@ -134,7 +134,7 @@ function KpiGridView(props: KpiGridProps) {
       ? props.columns
       : items.length === 1
         ? 1
-        : items.length === 2
+        : items.length === 2 || items.length === 4
           ? 2
           : Math.min(items.length, 3);
 

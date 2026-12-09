@@ -1,0 +1,9 @@
+{
+  "title": "拓展组件",
+  "defaultOpen": true,
+  "pages": [
+    "semantic-diagrams",
+    "mermaid-diagrams",
+    "interactive-charts"
+  ]
+}

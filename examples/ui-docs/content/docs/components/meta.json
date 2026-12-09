@@ -1,0 +1,12 @@
+{
+  "title": "内置组件",
+  "defaultOpen": true,
+  "pages": [
+    "layout",
+    "text",
+    "inputs",
+    "media-data",
+    "play",
+    "drawing"
+  ]
+}

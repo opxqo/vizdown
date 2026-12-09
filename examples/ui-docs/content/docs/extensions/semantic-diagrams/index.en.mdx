@@ -1,0 +1,33 @@
+---
+title: Overview & Themes
+description: Unified Semantic SVG Diagram Suite — one semantic schema, one pure layout compiler, and one SVG renderer covering 30 diagram types and 8 themes.
+---
+
+## Unified Three-Layer Pipeline
+
+Instead of 30 ad-hoc schemas and 30 separate renderers, every diagram flows through one unified architecture:
+
+1. **One Semantic Schema (`DiagramSpec`)**: Every diagram shares the exact same four primitives — `layout`, `nodes`, `edges`, and `groups` (plus optional `options`). Any node shape (`box`, `pill`, `circle`, `diamond`, `cylinder`, `table`, `class`, `actor`) composes freely across layouts.
+2. **One Pure Layout Compiler (`compileScene`)**: Compiles any `DiagramSpec` into one universal geometry IR (`SceneGraph`: guides, groups, routed edges, placed nodes, overlays).
+3. **One Unified SVG Renderer (`SceneSvg`)**: A single vector engine renders every `SceneGraph` across all **8 visual themes** and live style overrides (radius, fill opacity, stroke width, orthogonal/bezier/straight routing).
+
+```js
+root = SemanticDiagram("hierarchy", nodes, edges, groups, options)
+```
+
+## 8 Visual Themes
+
+All 8 previews below render the exact same unified `DiagramSpec` while switching only the theme token:
+
+<DiagramThemesGallery />
+
+## Diagram Categories
+
+| Category | Count | Included types |
+| --- | --- | --- |
+| [Architecture](/en/docs/extensions/semantic-diagrams/architecture) | 6 + benchmark | Hierarchical, Layered, Modular, Microservices, Hub-and-Spoke, Deployment |
+| [Workflow](/en/docs/extensions/semantic-diagrams/workflow) | 6 | Pipeline, Flowchart, ReAct Loop, DAG, Swimlane, Sequence |
+| [Structure](/en/docs/extensions/semantic-diagrams/structure) | 6 | Tree, Mind Map, Mesh Network, Knowledge Graph, ER Diagram, Class Diagram |
+| [Algorithms](/en/docs/extensions/semantic-diagrams/algorithms) | 6 | Data Flow, RAG, Neural Network, Transformer Block, State Machine, Event-Driven |
+| [Analytics](/en/docs/extensions/semantic-diagrams/analytics) | 6 | Timeline, Gantt, Funnel, Quadrant Matrix, Venn, Sankey |
+| [Style Studio](/en/docs/extensions/semantic-diagrams/studio) | Interactive | Switch all 30 presets and 8 themes live and export style JSON |

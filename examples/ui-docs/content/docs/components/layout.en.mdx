@@ -1,0 +1,29 @@
+---
+title: Layout components
+description: Col, Row, Box, Grid, Card, Carousel, Popover, Divider, Spacer.
+---
+
+## Components
+
+| Component | Signature and purpose |
+| :--- | :--- |
+| `Col` | `Col(children, gap?, align?)` — vertical stack; without `gap` the blocks follow the article rhythm |
+| `Row` | `Row(children, gap?, align?, justify?, wrap?)` — horizontal stack, vertically centered by default |
+| `Box` | `Box(children?, direction?, gap?, padding?, background?, radius?, border?, width?, height?, flex?, align?, justify?, wrap?)` — general flex container with semantic or hex colors and clipped corners |
+| `Grid` | `Grid(children, columns?, minChildWidth?, gap?)` — 1–12 equal columns that wrap on narrow screens |
+| `Card` | `Card(children, variant?: "outline" \| "soft", gap?, padding?)` — outlined or softly filled group panel |
+| `Carousel` | `Carousel(children, itemWidth?, gap?)` — horizontal snapping scroller |
+| `Popover` | `Popover(trigger, content)` — click-to-open explanatory overlay |
+| `Divider` / `Spacer` | Thin rule / flexible empty space |
+
+## Basic layout (Grid, Card, Box, Spacer, Divider)
+
+<OpenUIPreview id="layout" />
+
+## Carousel and Popover
+
+<OpenUIPreview id="popover" />
+
+## A heatmap with Grid, Box and `@MixColor`
+
+<OpenUIPreview id="heatmap" />

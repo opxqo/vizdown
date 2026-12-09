@@ -1,0 +1,20 @@
+---
+title: 矢量绘图与 HTML 沙箱
+description: Svg 矢量图元（支持表达式驱动变形）与 HtmlView 沙箱化交互页面。
+---
+
+## 组件清单
+
+| 组件 | 签名与用途 |
+| :--- | :--- |
+| `Svg` / `G` | 矢量画布与分组，支持表达式动态计算 `transform`（如 `rotate(...)`、`translate(...)`） |
+| 几何原语 | `Circle`、`Ellipse`、`Rect`、`Line`、`Path`、`Polyline`、`Polygon`、`SvgText` |
+| `HtmlView` | `HtmlView(html, height?, title?)` — 在安全沙箱 iframe 内运行自定义 HTML / Canvas 交互应用或小游戏 |
+
+## 用滑块实时驱动矢量图元
+
+<OpenUIPreview id="svg" />
+
+## 沙箱里的 Canvas 交互示例
+
+<OpenUIPreview id="html" />

@@ -1,0 +1,29 @@
+---
+title: Text components
+description: Title, Text, Caption, Label, Badge, Link, List, ListItem, Markdown, Quote, Code, Math.
+---
+
+## Components
+
+| Component | Signature and purpose |
+| :--- | :--- |
+| `Title` | `Title(text, size?: "sm"\|"md"\|"lg"\|"xl"\|"2xl"\|"3xl", color?)` — headings and large figures |
+| `Text` | `Text(text: string \| Node[], size?, color?, weight?, italic?, lineThrough?, tabularNums?, maxLines?)` — inline bold, italic, code and links, or inline components mixed in |
+| `Caption` / `Label` | Muted supporting text / field label |
+| `Badge` | `Badge(text, color?, icon?)` — pill with a semantic color |
+| `Link` | `Link(text, url)` — safe external link (blocks `javascript:` and other unsafe schemes) |
+| `List` / `ListItem` | Bullets, numbers, custom text markers, and a timeline connector with `timeline: true` |
+| `Markdown` | Full Markdown paragraphs, lists, quotes and tables |
+| `Quote` / `Code` / `Math` | Quote with a side rule, code block with a copy button, KaTeX math |
+
+## Title, Text, Badge, Link and Markdown
+
+<OpenUIPreview id="text" />
+
+## Lists and timelines
+
+<OpenUIPreview id="lists" />
+
+## Quote, Code, Math and inline components
+
+<OpenUIPreview id="richText" />

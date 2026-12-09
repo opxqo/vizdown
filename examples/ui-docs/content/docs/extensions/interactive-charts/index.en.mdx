@@ -1,0 +1,51 @@
+---
+title: "Overview & Themes"
+description: "An interactive charting suite built on Apache ECharts — one semantic protocol for 41 chart types in six families, with automatic light and dark themes."
+---
+
+## Positioning
+
+The three graphics engines under Extensions each have their own job:
+
+| Engine | Input | Best for |
+|---|---|---|
+| Semantic Diagrams | Structured nodes and edges | Editorial architecture diagrams, flows and infographics |
+| Mermaid Diagrams | Mermaid text | Flow, sequence, UML and C4 diagrams in engineering docs |
+| **Interactive Charts** | Structured statistical data | Data charts that need tooltips, legend filtering, zoom and export |
+
+**Interactive Charts** is built on Apache ECharts 6. A single component, `InteractiveChart(chartType, data, options?)`, takes semantic data:
+
+1. **The model only sends data**: chart type, categories, values, samples and hierarchies come from the model; colors, axes, grids, fonts and layout are all decided by the front end.
+2. **Statistics are computed client-side**: histogram bins, box-plot quartiles, and the kernel density behind violin and density plots are computed in the browser from raw samples.
+3. **Native interaction**: tooltips with a vertical guide line, legend toggles, wheel zoom on candlesticks and click-to-drill on sunbursts. The top-right controls switch to a data table, export a PNG and copy the OpenUI Lang source.
+4. **Never blank while streaming**: incomplete or temporarily invalid data keeps the last valid chart on screen without flicker or error banners.
+
+```js
+root = InteractiveChart(chartType, data, options)
+```
+
+| Parameter | Purpose | Notes |
+|---|---|---|
+| `chartType` | Chart type | One of 41, e.g. `bar`, `multiLine`, `heatmap`, `sankey`, `violin`, `dashboard` |
+| `data.categories` / `data.series` | Categories and series | Bar, line, area, stacked, combo, error bar, and more |
+| `data.items` | Named values or hierarchy | Pie, donut, funnel, treemap, sunburst, bullet, slope |
+| `data.groups` / `data.samples` | Raw samples | Histogram, box plot, violin, density |
+| `data.points` | Numeric points | Numeric line, scatter, bubble (third value is size) |
+| Other fields | Dedicated shapes | Heatmap `matrix`, radar `indicators`, candlestick `ohlc`, Sankey `nodes` and `links`, calendar `days` |
+| `options.unit` / `kpi` / `kpiLabel` | Unit and headline number | Shared by tooltips, axes and the headline KPI |
+| `options.theme` | Palette | `chatgpt` (default) / `editorial` / `mono` / `vibrant` / `academic` |
+
+## Palettes
+
+The five cards below share the same data and only switch `theme`; every palette adapts to both light and dark pages:
+
+<ChartThemesGallery />
+
+## Chart Index
+
+- **[Native Interactive Charts](/docs/extensions/interactive-charts/native)**: 01–11 (Bar Chart, Horizontal Bar Chart, Grouped Bar Chart, Diverging Bar Chart, Line Chart, Multi-series Line Chart, Numeric Line Chart, Line Chart with Range Band, Pie Chart, Scatter Plot, Multi-series Scatter Plot)
+- **[Extended Statistical Charts](/docs/extensions/interactive-charts/statistical)**: 12–19 (Area Chart, Histogram, Box Plot, Heatmap, Radar Chart, Treemap, Bubble Chart, Waterfall Chart)
+- **[Business Data Visualization](/docs/extensions/interactive-charts/business)**: 20–28 (Donut Chart, Stacked Bar Chart, 100% Stacked Bar, Stacked Area Chart, Combo Chart, Gauge Chart, Sparkline, Bullet Chart, Candlestick Chart)
+- **[Relationships & Multi-dimensional Analysis](/docs/extensions/interactive-charts/multidimensional)**: 29–34 (Funnel Chart, Sankey Chart, Sunburst Chart, Calendar Heatmap, Parallel Coordinates, Polar Rose Chart)
+- **[Scientific & Professional Statistics](/docs/extensions/interactive-charts/scientific)**: 35–39 (Violin Plot, Density Plot, Error Bar Chart, Lollipop Chart, Slope Chart)
+- **[Custom Interactive Charts](/docs/extensions/interactive-charts/interactive)**: 40–41 (Switchable Series Dashboard, Parameter-driven Simulator)

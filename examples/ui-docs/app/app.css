@@ -1,0 +1,298 @@
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+
+html {
+  scrollbar-gutter: stable;
+}
+
+html > body[data-scroll-locked] {
+  margin-right: 0px !important;
+  --removed-body-scroll-bar-size: 0px !important;
+}
+
+/* Playground split-pane resize handle (react-resizable-panels v4) */
+.playground-resize-handle {
+  position: relative;
+  flex-shrink: 0;
+  background-color: var(--color-fd-border);
+  transition: background-color 150ms ease;
+}
+
+.playground-resize-handle[data-orientation='horizontal'],
+.playground-resize-handle[aria-orientation='vertical'] {
+  width: 1px;
+  cursor: col-resize;
+}
+
+.playground-resize-handle[data-orientation='vertical'],
+.playground-resize-handle[aria-orientation='horizontal'] {
+  height: 1px;
+  cursor: row-resize;
+}
+
+.playground-resize-handle::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+
+.playground-resize-handle:hover,
+.playground-resize-handle[data-separator='hover'],
+.playground-resize-handle[data-separator='active'] {
+  background-color: var(--color-fd-primary);
+}
+
+/* CodeMirror 6 VSCode-style component signature hover tooltip */
+.cm-tooltip.cm-tooltip-hover {
+  border: 1px solid var(--color-fd-border);
+  border-radius: 10px;
+  background-color: var(--color-fd-popover);
+  color: var(--color-fd-popover-foreground);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  overflow: hidden;
+  max-width: 440px;
+}
+
+.cm-signature-tooltip {
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.cm-signature-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-fd-foreground);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.cm-signature-doc {
+  margin-top: 4px;
+  color: var(--color-fd-muted-foreground);
+}
+
+/* Extension: ArchitectureDiagram (1:1 ChatGPT 9.2 system architecture tokens) */
+.vz-ext-arch {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background-color: #ffffff;
+  color: #171717;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
+.vz-ext-arch-eyebrow,
+.vz-ext-arch-caption {
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #5d5d5d;
+}
+
+.vz-ext-arch-eyebrow {
+  letter-spacing: 0.02em;
+}
+
+.vz-ext-arch-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: inherit;
+  font-family: inherit;
+}
+
+[data-openui-theme='dark'] .vz-ext-arch {
+  border-color: rgba(255, 255, 255, 0.15);
+  background-color: #212121;
+  color: #ededed;
+}
+
+[data-openui-theme='dark'] .vz-ext-arch-eyebrow,
+[data-openui-theme='dark'] .vz-ext-arch-caption {
+  color: #cdcdcd;
+}
+
+/* ───────────── Vizdown docs: motion & display ───────────── */
+
+:root {
+  --vz-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --vz-stage-light: #ffffff;
+  --vz-stage-dark: #141416;
+}
+
+/* Preview / playground canvas follows the preview mode, not only the site theme */
+.vz-stage {
+  background-color: var(--vz-stage-light);
+  color: #0d0d0d;
+  transition:
+    background-color 200ms var(--vz-ease),
+    color 200ms var(--vz-ease);
+}
+.vz-stage[data-mode='dark'] {
+  background-color: var(--vz-stage-dark);
+  color: #ededed;
+}
+
+/* Small status bars inside preview cards and the playground */
+.vz-bar {
+  padding: 0.5rem 1rem;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Sliding pill of <Segmented /> and the tab underline */
+.vz-segmented-pill,
+.vz-tab-indicator {
+  transition:
+    transform 220ms var(--vz-ease),
+    left 220ms var(--vz-ease),
+    width 220ms var(--vz-ease);
+}
+
+/* Height-animated collapsible (grid-rows 0fr → 1fr) */
+.vz-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms var(--vz-ease);
+}
+.vz-collapse[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+
+/* Tab content and page entrance */
+.vz-fade-in {
+  animation: vz-fade-in 160ms var(--vz-ease) both;
+}
+.vz-enter {
+  animation: vz-rise 420ms var(--vz-ease) both;
+}
+
+/* Playground viewport frame */
+.vz-device {
+  transition: max-width 320ms var(--vz-ease);
+}
+.vz-device-framed {
+  border: 1px solid var(--color-fd-border);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.18);
+}
+
+/* Editor loading skeleton */
+.vz-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-fd-secondary) 0%,
+    var(--color-fd-accent) 50%,
+    var(--color-fd-secondary) 100%
+  );
+  background-size: 200% 100%;
+  animation: vz-shimmer 1.2s ease-in-out infinite;
+}
+
+@keyframes vz-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes vz-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes vz-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* ── View transitions: docs card ⇄ playground canvas ── */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 240ms;
+  animation-timing-function: var(--vz-ease);
+}
+
+::view-transition-group(openui-stage) {
+  animation-duration: 380ms;
+  animation-timing-function: var(--vz-ease);
+}
+::view-transition-image-pair(openui-stage) {
+  overflow: hidden;
+  border-radius: 16px;
+}
+::view-transition-old(openui-stage),
+::view-transition-new(openui-stage) {
+  width: 100%;
+  height: auto;
+  animation-duration: 380ms;
+  animation-timing-function: var(--vz-ease);
+}
+
+::view-transition-new(openui-editor) {
+  animation: vz-slide-in-left 380ms var(--vz-ease) both;
+}
+::view-transition-old(openui-editor) {
+  animation: vz-slide-out-left 260ms var(--vz-ease) both;
+}
+::view-transition-new(openui-toolbar) {
+  animation: vz-slide-in-top 320ms var(--vz-ease) both;
+}
+::view-transition-old(openui-toolbar) {
+  animation: vz-fade-out 200ms var(--vz-ease) both;
+}
+
+@keyframes vz-slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-32px);
+  }
+}
+@keyframes vz-slide-out-left {
+  to {
+    opacity: 0;
+    transform: translateX(-32px);
+  }
+}
+@keyframes vz-slide-in-top {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes vz-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  .vz-fade-in,
+  .vz-enter,
+  .vz-skeleton {
+    animation: none;
+  }
+  .vz-segmented-pill,
+  .vz-tab-indicator,
+  .vz-collapse,
+  .vz-device,
+  .vz-stage {
+    transition: none;
+  }
+}

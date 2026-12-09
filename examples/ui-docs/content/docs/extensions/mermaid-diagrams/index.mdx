@@ -1,0 +1,37 @@
+---
+title: 概览与主题
+description: 基于官方 Mermaid 12.x 引擎的声明式图表套件，1:1 复刻深蓝圆角主题并支持 8 套视觉风格与缩放预览。
+---
+
+## 定位与能力边界
+
+与「语义化矢量图」面向杂志级定制信息图不同，**Mermaid 图表套件**直接基于官方 `mermaid` 12.4.1 引擎封装统一的 `MermaidDiagram(code, options?)` 组件，面向复杂工程图谱、大型流程、时序交互、UML、C4 架构与技术文档兼容场景：
+
+1. **零门槛声明式语法**：直接接收标准 Mermaid 文本，主流大模型原生支持度极高。
+2. **1:1 深蓝圆角主题与多风格切换**：默认内置复刻自 ChatGPT 原生 Mermaid 渲染器的深蓝圆角主题，并支持官方默认、深色、森林、中性、手绘、现代立体与极简科技风格。
+3. **流式容错与交互缩放**：编辑或流式输出未闭合语法时保留上一次有效矢量图，不闪烁、不白屏，并自带缩放与一键复制源码控件。
+
+```js
+root = MermaidDiagram(code, options)
+```
+
+| 参数 | 作用 | 说明 |
+|---|---|---|
+| `code` | Mermaid 源码 | 支持流程图、时序图、类图、实体关系图、甘特图、C4、桑基图、雷达图、云架构图等 |
+| `options.theme` | 视觉主题 | `chatgpt`（默认）/ `default` / `dark` / `forest` / `neutral` / `tech` |
+| `options.look` | 笔触风格 | `classic`（经典）/ `handDrawn`（手绘）/ `neo`（现代立体） |
+| `options.title` / `caption` | 标题与说明 | 可选卡片头部小标与底部说明文字 |
+
+## 视觉主题全览
+
+以下 8 张卡片使用完全相同的 Mermaid 源码，仅切换 `theme` 与 `look` 参数实时渲染：
+
+<MermaidThemesGallery />
+
+## 图表分类索引
+
+- **[流程与交互](/docs/extensions/mermaid-diagrams/flow)**：01–07（流程图、横向流程图、分组架构图、时序图、高级时序图、状态机图、有向无环图）
+- **[工程与建模](/docs/extensions/mermaid-diagrams/engineering)**：08–14（类图、实体关系图、需求图、分支图、C4 上下文/容器/部署图）
+- **[知识与项目](/docs/extensions/mermaid-diagrams/knowledge)**：15–19（思维导图、时间线、甘特图、用户旅程图、看板图）
+- **[数据与统计](/docs/extensions/mermaid-diagrams/data)**：20–26（饼图、柱状图、柱线混合图、四象限图、桑基图、雷达图、矩形树图）
+- **[基础设施与高级建模](/docs/extensions/mermaid-diagrams/infrastructure)**：27–30（云架构图、鱼骨图、网络数据包图、统一多引擎渲染架构）
