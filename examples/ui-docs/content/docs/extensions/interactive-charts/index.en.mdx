@@ -11,13 +11,13 @@ The three graphics engines under Extensions each have their own job:
 |---|---|---|
 | Semantic Diagrams | Structured nodes and edges | Editorial architecture diagrams, flows and infographics |
 | Mermaid Diagrams | Mermaid text | Flow, sequence, UML and C4 diagrams in engineering docs |
-| **Interactive Charts** | Structured statistical data | Data charts that need tooltips, legend filtering, zoom and export |
+| **Interactive Charts** | Structured statistical data | Data charts that need tooltips, a data table and export |
 
 **Interactive Charts** is built on Apache ECharts 6. A single component, `InteractiveChart(chartType, data, options?)`, takes semantic data:
 
 1. **The model only sends data**: chart type, categories, values, samples and hierarchies come from the model; colors, axes, grids, fonts and layout are all decided by the front end.
-2. **Statistics are computed client-side**: histogram bins, box-plot quartiles, and the kernel density behind violin and density plots are computed in the browser from raw samples.
-3. **Native interaction**: tooltips with a vertical guide line, legend toggles, wheel zoom on candlesticks and click-to-drill on sunbursts. The top-right controls switch to a data table, export a PNG and copy the OpenUI Lang source.
+2. **Statistics are computed client-side**: histogram bins, box-plot quartiles, and the kernel density behind violin and density plots are computed in the browser; the model can send raw samples, or pre-computed `bins` and five-number `stats`.
+3. **Native interaction**: every chart shows exact values on hover. Hovering a chart reveals a toolbar in the top-right corner to download a PNG; its More menu opens the data table or copies the OpenUI Lang source. The dashboard and simulator keep application state for series, month and concurrency.
 4. **Never blank while streaming**: incomplete or temporarily invalid data keeps the last valid chart on screen without flicker or error banners.
 
 ```js
@@ -32,7 +32,9 @@ root = InteractiveChart(chartType, data, options)
 | `data.groups` / `data.samples` | Raw samples | Histogram, box plot, violin, density |
 | `data.points` | Numeric points | Numeric line, scatter, bubble (third value is size) |
 | Other fields | Dedicated shapes | Heatmap `matrix`, radar `indicators`, candlestick `ohlc`, Sankey `nodes` and `links`, calendar `days` |
-| `options.unit` / `kpi` / `kpiLabel` | Unit and headline number | Shared by tooltips, axes and the headline KPI |
+| `options.title` | Chart title | Bold title above the chart |
+| `options.unit` / `kpi` / `kpiLabel` / `kpiDelta` | Unit and headline number | Shared by tooltips, axes, the headline KPI and its change |
+| `options.yMin` / `yMax` / `yStep` | Fixed value axis | Rounded automatically when omitted |
 | `options.theme` | Palette | `chatgpt` (default) / `editorial` / `mono` / `vibrant` / `academic` |
 
 ## Palettes

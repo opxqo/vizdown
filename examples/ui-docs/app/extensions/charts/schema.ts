@@ -99,7 +99,12 @@ export interface ChartItem {
 
 const groupSchema = z.object({
   name: z.string(),
-  samples: z.array(z.number()).describe('Raw observations; quartiles / KDE are computed by the front end.'),
+  samples: z.array(z.number()).optional().describe('Raw observations; quartiles / KDE are computed by the front end.'),
+  stats: z
+    .array(z.number())
+    .optional()
+    .describe('boxplot: precomputed [min, q1, median, q3, max] when raw samples are not available.'),
+  outliers: z.array(z.number()).optional().describe('boxplot: outliers that accompany `stats`.'),
 });
 
 const metricSchema = z.object({
@@ -119,6 +124,10 @@ export const chartDataSchema = z
     items: z.array(itemSchema).optional().describe('Named values: pie, donut, funnel, treemap, sunburst, polarRose, lollipop, bullet, slope.'),
     groups: z.array(groupSchema).optional().describe('Sample groups: histogram, boxplot, violin, density.'),
     samples: z.array(z.number()).optional().describe('Single sample set (histogram).'),
+    bins: z
+      .array(z.object({ from: z.number(), to: z.number(), count: z.number() }))
+      .optional()
+      .describe('histogram: pre-binned counts (alternative to samples).'),
     xLabels: z.array(z.string()).optional().describe('heatmap columns.'),
     yLabels: z.array(z.string()).optional().describe('heatmap rows.'),
     matrix: z.array(z.array(z.number())).optional().describe('heatmap values, one row per yLabel.'),
@@ -143,11 +152,16 @@ export const chartDataSchema = z
     metrics: z.array(metricSchema).optional().describe('sparkline cards or dashboard KPIs.'),
     model: z
       .object({
-        baseLatency: z.number().describe('Single-request latency in ms at no load.'),
-        workers: z.number().describe('Parallel worker slots.'),
-        perItemMs: z.number().optional().describe('Extra ms per item added by batching.'),
+        baseLatency: z.number().describe('Latency in ms with a single agent.'),
+        perAgentMs: z.number().optional().describe('Linear latency added per concurrent agent.'),
+        contention: z.number().optional().describe('Quadratic contention coefficient (ms per agent²).'),
+        cpuBase: z.number().optional(),
+        cpuPerAgent: z.number().optional(),
+        memoryBase: z.number().optional(),
+        memoryPerAgent: z.number().optional(),
         maxConcurrency: z.number().optional(),
-        maxBatch: z.number().optional(),
+        defaultConcurrency: z.number().optional(),
+        warnLatency: z.number().optional().describe('Latency above which the load is flagged as high.'),
       })
       .optional()
       .describe('simulator: queueing model parameters.'),
@@ -161,6 +175,12 @@ export const chartOptionsSchema = z
     unit: z.string().optional().describe('Value unit such as "ms", "%", "$".'),
     kpi: z.string().optional().describe('Headline number shown above the chart, e.g. "86,420".'),
     kpiLabel: z.string().optional(),
+    yMin: z.number().optional().describe('Fixed value-axis minimum.'),
+    yMax: z.number().optional().describe('Fixed value-axis maximum.'),
+    yStep: z.number().optional().describe('Fixed value-axis tick step.'),
+    heading: z.string().optional().describe('dashboard / simulator: title printed inside the card header.'),
+    kpiDelta: z.string().optional().describe('Change note under the KPI, e.g. "↑ 24.8% 环比增长".'),
+    footnote: z.string().optional().describe('Small note under the chart.'),
     theme: z.enum(CHART_THEMES).optional().describe('Palette preset (default "chatgpt").'),
     showLegend: z.boolean().optional(),
     showExport: z.boolean().optional(),

@@ -20,7 +20,7 @@ import { Popover, PopoverContent, PopoverTrigger } from 'fumadocs-ui/components/
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Group, Panel, Separator } from 'react-resizable-panels';
 import { useLocation, useNavigate, useSearchParams } from 'react-router';
-import { OPENUI_PROGRAMS } from '@/data/openui-programs';
+import { OPENUI_PROGRAMS, programCode } from '@/data/openui-programs';
 import { programTitle } from '@/data/program-titles';
 import { docsLibrary } from '@/extensions/library';
 import { localizePath } from '@/lib/i18n';
@@ -130,7 +130,7 @@ export function OpenUIPlayground() {
     requestedPreset && OPENUI_PROGRAMS[requestedPreset] ? requestedPreset : DEFAULT_PRESET_ID;
 
   const [presetId, setPresetId] = useState<string>(initialPresetId);
-  const [code, setCode] = useState<string>(OPENUI_PROGRAMS[initialPresetId].code);
+  const [code, setCode] = useState<string>(programCode(OPENUI_PROGRAMS[initialPresetId], locale));
   const [tab, setTab] = useState<OutputTab>('render');
   const [viewport, setViewport] = useState<ViewportMode>('full');
   const [previewTheme, setPreviewTheme] = useState<ThemeChoice>('auto');
@@ -166,11 +166,11 @@ export function OpenUIPlayground() {
   useEffect(() => {
     if (requestedPreset && OPENUI_PROGRAMS[requestedPreset] && requestedPreset !== presetId) {
       setPresetId(requestedPreset);
-      setCode(OPENUI_PROGRAMS[requestedPreset].code);
+      setCode(programCode(OPENUI_PROGRAMS[requestedPreset], locale));
       setActionLog([]);
       setRuntimeErrors([]);
     }
-  }, [requestedPreset, presetId]);
+  }, [requestedPreset, presetId, locale]);
 
   const validation = useMemo(() => runValidation(displayedCode), [displayedCode]);
   const errorCount = validation.result?.meta.errors.length ?? (validation.fatal ? 1 : 0);
@@ -191,7 +191,7 @@ export function OpenUIPlayground() {
       if (!preset) return;
       if (playback.state.status !== 'idle') playback.reset();
       setPresetId(nextId);
-      setCode(preset.code);
+      setCode(programCode(preset, locale));
       setActionLog([]);
       setRuntimeErrors([]);
       setFormState({});
@@ -204,17 +204,17 @@ export function OpenUIPlayground() {
         );
       }
     },
-    [playback, setSearchParams, location.state],
+    [playback, setSearchParams, location.state, locale],
   );
 
   const handleReset = useCallback(() => {
     const preset = OPENUI_PROGRAMS[presetId] ?? OPENUI_PROGRAMS[DEFAULT_PRESET_ID];
     if (playback.state.status !== 'idle') playback.reset();
-    setCode(preset.code);
+    setCode(programCode(preset, locale));
     setActionLog([]);
     setRuntimeErrors([]);
     setFormState({});
-  }, [presetId, playback]);
+  }, [presetId, playback, locale]);
 
   const handleCopy = useCallback(async () => {
     try {

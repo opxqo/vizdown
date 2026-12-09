@@ -9,6 +9,14 @@ export interface OpenUIProgram {
   title: string;
   note: string;
   code: string;
+  /** Chinese variant of the program (falls back to `code`). */
+  codeZh?: string;
+}
+
+/** Program source for the current UI language. */
+export function programCode(program: OpenUIProgram | undefined, locale: string): string {
+  if (!program) return '';
+  return locale === 'zh' && program.codeZh ? program.codeZh : program.code;
 }
 
 const bridge =

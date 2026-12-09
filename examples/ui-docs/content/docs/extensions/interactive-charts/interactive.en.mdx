@@ -1,18 +1,18 @@
 ---
 title: "Custom Interactive Charts"
-description: "Two charts with application-level state: an analytics dashboard with series and range switches, and a concurrency simulator driven by sliders."
+description: "Two charts with application state: an analytics dashboard with series and month switches, and a concurrency simulator driven by a slider."
 ---
 
-Both charts keep their interaction state inside the component: switching or dragging morphs the series smoothly without recreating the chart instance.
+The extended charts above are mostly static vector figures. The two below carry real application state — switch the parameters and watch the results change.
 
-## 40. Switchable Series Dashboard
-
-Switch series and time range; KPI cards recompute live.
+## 40. Dashboard with Switchable Series
 
 <OpenUIPreview id="chart-40-dashboard" />
 
+Switch the series and month; the KPI, highlighted point and summary update together, and the data copies as CSV.
+
 ## 41. Parameter-driven Simulator
 
-Drag sliders for concurrency and batch size; latency and throughput recompute live.
-
 <OpenUIPreview id="chart-41-simulator" />
+
+Drag the slider and the CPU gauge, memory gauge, latency and curve marker update together. It is a local math model, not a real load test.

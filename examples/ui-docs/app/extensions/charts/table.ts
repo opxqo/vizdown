@@ -1,4 +1,4 @@
-import { fiveNumber, formatValue, histogramBins, simulateConcurrency, simulatorLimits } from './compile-option';
+import { binsFor, boxStats, formatValue, simulateConcurrency } from './compile-option';
 import type { ChartItem, InteractiveChartSpec } from './schema';
 
 export interface ChartTable {
@@ -32,7 +32,7 @@ export function chartToTable(spec: InteractiveChartSpec): ChartTable {
     case 'histogram':
       return {
         headers: ['bin', 'count'],
-        rows: histogramBins(d.samples ?? d.groups?.[0]?.samples ?? []).map((b) => [`${f(b.from)} – ${f(b.to)}`, String(b.count)]),
+        rows: binsFor(spec).map((b) => [`${f(b.from)} – ${f(b.to)}`, String(b.count)]),
       };
     case 'boxplot':
     case 'violin':
@@ -40,8 +40,8 @@ export function chartToTable(spec: InteractiveChartSpec): ChartTable {
       return {
         headers: ['group', 'n', 'min', 'Q1', 'median', 'Q3', 'max'],
         rows: (d.groups ?? []).map((g) => {
-          const s = fiveNumber(g.samples ?? []);
-          return [g.name, String(g.samples?.length ?? 0), f(s.min), f(s.q1), f(s.median), f(s.q3), f(s.max)];
+          const s = boxStats(g);
+          return [g.name, String(g.samples?.length ?? '–'), f(s.min), f(s.q1), f(s.median), f(s.q3), f(s.max)];
         }),
       };
     case 'heatmap':
@@ -68,8 +68,6 @@ export function chartToTable(spec: InteractiveChartSpec): ChartTable {
       return { headers: ['source', 'target', 'value'], rows: (d.links ?? []).map((l) => [l.source, l.target, f(l.value)]) };
     case 'calendar':
       return { headers: ['date', 'value'], rows: (d.days ?? []).map(([day, v]) => [day, f(v)]) };
-    case 'gauge':
-      return { headers: ['value', 'max'], rows: [[f(d.value), f(d.max)]] };
     case 'sparkline':
       return {
         headers: ['metric', 'value', 'delta', 'trend'],
@@ -86,14 +84,22 @@ export function chartToTable(spec: InteractiveChartSpec): ChartTable {
         rows: (d.items ?? []).map((it) => [it.name, f(it.start), f(it.end)]),
       };
     case 'simulator': {
-      const pts = simulateConcurrency(spec, 1);
-      const { maxConcurrency } = simulatorLimits(spec);
-      const step = Math.max(1, Math.round(maxConcurrency / 12));
+      const pts = simulateConcurrency(spec).filter((p) => p.concurrency >= 1);
+      const step = Math.max(1, Math.round(pts.length / 12));
       return {
-        headers: ['concurrency', 'throughput (req/s)', 'P50 (ms)', 'P95 (ms)'],
-        rows: pts.filter((p) => p.concurrency === 1 || p.concurrency % step === 0).map((p) => [String(p.concurrency), f(p.throughput), f(p.p50), f(p.p95)]),
+        headers: ['agents', 'latency (ms)', 'CPU %', 'memory %'],
+        rows: pts
+          .filter((p) => p.concurrency === 1 || p.concurrency % step === 0)
+          .map((p) => [String(p.concurrency), String(p.latency), String(p.cpu), String(p.memory)]),
       };
     }
+    case 'gauge':
+      return {
+        headers: ['metric', 'value'],
+        rows: (d.metrics ?? []).length
+          ? (d.metrics ?? []).map((m) => [m.label, String(m.value)])
+          : [[spec.options?.title ?? '', f(d.value)]],
+      };
     case 'pie':
     case 'donut':
     case 'funnel':

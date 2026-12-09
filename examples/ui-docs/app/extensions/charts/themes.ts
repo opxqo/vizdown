@@ -3,27 +3,40 @@ import type { ChartThemeId } from './schema';
 export type Surface = 'light' | 'dark';
 
 export interface ChartTokens {
+  theme: ChartThemeId;
   surface: Surface;
+  /** Stage background behind bare charts (used for slice gaps). */
   bg: string;
-  border: string;
+  /** Card chrome for card-style widgets (area, heatmap, donut, dashboard…). */
+  cardBg: string;
+  cardBorder: string;
   ink: string;
   muted: string;
-  axis: string;
+  /** Native (Recharts-style) numeric tick color. */
+  tick: string;
+  /** Native (Recharts-style) dashed grid color. */
   grid: string;
   tooltipBg: string;
-  tooltipBorder: string;
+  tooltipShadow: string;
   controlBg: string;
-  controlBorder: string;
+  controlActive: string;
+  /** Palette for the 11 native interactive charts. */
   palette: string[];
-  /** Sequential scale for heatmap / calendar (low → high). */
-  sequential: [string, string];
+  /** Palette for extended / vector charts (12–41). */
+  vivid: string[];
   positive: string;
   negative: string;
+  warning: string;
 }
 
-/** ChatGPT-measured editorial palette (dark) and its crisp light counterpart. */
+/**
+ * ChatGPT measured palettes.
+ * - Native charts (Recharts) use the muted editorial colors read from the DOM.
+ * - Extended charts use the Tailwind-500 family the vector widgets are drawn with.
+ */
 const CHATGPT_DARK = ['#1f4e94', '#3a843f', '#ac4f23', '#d9a337', '#7849d1', '#ab4f7a'];
 const CHATGPT_LIGHT = ['#2563eb', '#16a34a', '#ea580c', '#d97706', '#7c3aed', '#db2777'];
+const CHATGPT_VIVID = ['#3b82f6', '#8b5cf6', '#10b981', '#f59e0b', '#ef4444', '#14b8a6', '#6366f1', '#64748b', '#94a3b8'];
 
 const PALETTES: Record<ChartThemeId, Record<Surface, string[]>> = {
   chatgpt: { dark: CHATGPT_DARK, light: CHATGPT_LIGHT },
@@ -56,8 +69,8 @@ export const CHART_THEME_META: Array<{
     id: 'chatgpt',
     nameZh: '对话原生',
     nameEn: 'ChatGPT Native',
-    descZh: '深钴蓝、森林绿、赤陶橙等 6 色实测主色板，克制的细网格与磨砂浮层。',
-    descEn: 'Measured six-color palette — cobalt, forest, terracotta — with hairline grids and frosted tooltips.',
+    descZh: '原生图表用深钴蓝、森林绿、赤陶橙等实测色；扩展图表用半透明填充加同色描边。',
+    descEn: 'Measured cobalt, forest and terracotta for native charts; translucent fills with matching strokes for extended charts.',
   },
   {
     id: 'editorial',
@@ -90,42 +103,50 @@ export const CHART_THEME_META: Array<{
 ];
 
 export function resolveChartTokens(theme: ChartThemeId, surface: Surface): ChartTokens {
-  const palette = (PALETTES[theme] ?? PALETTES.chatgpt)[surface];
+  const id: ChartThemeId = PALETTES[theme] ? theme : 'chatgpt';
+  const palette = PALETTES[id][surface];
+  const vivid = id === 'chatgpt' ? CHATGPT_VIVID : [...palette, '#64748b', '#94a3b8'];
   if (surface === 'dark') {
     return {
+      theme: id,
       surface,
       bg: '#141414',
-      border: 'rgba(255,255,255,0.1)',
+      cardBg: '#212121',
+      cardBorder: 'rgba(255,255,255,0.15)',
       ink: '#ededed',
-      muted: '#a1a1aa',
-      axis: '#a1a1aa',
-      grid: 'rgba(255,255,255,0.06)',
-      tooltipBg: 'rgba(28,28,30,0.92)',
-      tooltipBorder: 'rgba(255,255,255,0.12)',
-      controlBg: 'rgba(255,255,255,0.04)',
-      controlBorder: 'rgba(255,255,255,0.12)',
+      muted: '#afafaf',
+      tick: '#666666',
+      grid: 'rgba(255,255,255,0.05)',
+      tooltipBg: '#303030',
+      tooltipShadow: '0 4px 8px -2px rgba(0,0,0,0.1), 0 0 0 1px rgba(255,255,255,0.05)',
+      controlBg: 'rgba(255,255,255,0.06)',
+      controlActive: 'rgba(255,255,255,0.12)',
       palette,
-      sequential: ['#1c2230', palette[0] === '#e5e5e5' ? '#e5e5e5' : '#5b8def'],
-      positive: '#3a843f',
-      negative: '#c2502e',
+      vivid,
+      positive: '#04b84c',
+      negative: '#ef4444',
+      warning: '#f59e0b',
     };
   }
   return {
+    theme: id,
     surface,
     bg: '#ffffff',
-    border: 'rgba(0,0,0,0.1)',
+    cardBg: '#ffffff',
+    cardBorder: 'rgba(0,0,0,0.1)',
     ink: '#0d0d0d',
     muted: '#5d5d5d',
-    axis: '#6b6b6b',
-    grid: 'rgba(0,0,0,0.07)',
-    tooltipBg: 'rgba(255,255,255,0.96)',
-    tooltipBorder: 'rgba(0,0,0,0.1)',
-    controlBg: 'rgba(0,0,0,0.02)',
-    controlBorder: 'rgba(0,0,0,0.12)',
+    tick: '#666666',
+    grid: 'rgba(0,0,0,0.06)',
+    tooltipBg: '#ffffff',
+    tooltipShadow: '0 4px 12px -2px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.06)',
+    controlBg: 'rgba(0,0,0,0.04)',
+    controlActive: 'rgba(0,0,0,0.08)',
     palette,
-    sequential: ['#eef3fc', palette[0] === '#171717' ? '#171717' : '#1d4ed8'],
-    positive: '#16a34a',
+    vivid,
+    positive: '#00a240',
     negative: '#dc2626',
+    warning: '#d97706',
   };
 }
 

@@ -3,7 +3,7 @@ import { Renderer, type ActionEvent, type OpenUIError } from '@openuidev/react-l
 import { Check, ChevronDown, Copy, SquarePen, X } from 'lucide-react';
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
-import { OPENUI_PROGRAMS } from '@/data/openui-programs';
+import { OPENUI_PROGRAMS, programCode } from '@/data/openui-programs';
 import { programTitle } from '@/data/program-titles';
 import { docsLibrary } from '@/extensions/library';
 import { localizePath } from '@/lib/i18n';
@@ -31,6 +31,7 @@ export interface PlaygroundEntryState {
 export function OpenUIPreview({ id }: { id: string }) {
   const program = OPENUI_PROGRAMS[id];
   const locale = useLocale();
+  const code = programCode(program, locale);
   const t = useT();
   const location = useLocation();
   const siteTheme = useDocumentTheme();
@@ -75,7 +76,7 @@ export function OpenUIPreview({ id }: { id: string }) {
   const handleCopy = useCallback(async () => {
     if (!program) return;
     try {
-      await navigator.clipboard.writeText(program.code);
+      await navigator.clipboard.writeText(code);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1500);
     } catch {
@@ -144,7 +145,7 @@ export function OpenUIPreview({ id }: { id: string }) {
       >
         <ThemeProvider mode={mode}>
           <Renderer
-            response={program.code}
+            response={code}
             library={docsLibrary}
             isStreaming={false}
             onAction={onAction}
@@ -210,11 +211,11 @@ export function OpenUIPreview({ id }: { id: string }) {
                 <Suspense
                   fallback={
                     <pre className="max-h-[420px] overflow-auto p-4 font-mono text-[12.5px] leading-relaxed text-fd-muted-foreground">
-                      {program.code}
+                      {code}
                     </pre>
                   }
                 >
-                  <CodeView code={program.code} dark={siteTheme === 'dark'} />
+                  <CodeView code={code} dark={siteTheme === 'dark'} />
                 </Suspense>
               ) : null}
             </div>
