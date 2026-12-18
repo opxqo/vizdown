@@ -1,0 +1,52 @@
+---
+title: "CopyButton"
+description: "Copies a text to the clipboard; the button briefly shows “Copied”."
+---
+
+<ComponentHeader name="CopyButton" />
+
+## When to use
+
+OpenUI's actions have no "copy". Use it when readers should copy a prompt, configuration, code or result in one click.
+
+**When not to use it**
+
+- Saving the content as a file: use [`DownloadButton`](/en/docs/extensions/utilities/download-button).
+- Sending the content to the assistant to continue: use the built-in `@ToAssistant` action.
+
+## Signature & parameters
+
+```js
+CopyButton(label, text, variant?, size?, icon?, block?)
+```
+
+| Parameter | Type | Notes |
+|---|---|---|
+| `label` | string | Button text |
+| `text` | string | What to copy; may be `$state` or a derived value |
+| `variant` | `solid` \| `outline` \| `soft` \| `ghost`, optional | Same as the built-in `Button` |
+| `size` | `sm` \| `md` \| `lg`, optional | Same as the built-in `Button` |
+| `icon` | string, optional | A lucide icon name, default `copy` |
+| `block` | boolean, optional | Full width |
+
+## Examples
+
+<ComponentExamples name="CopyButton" />
+
+## Streaming & errors
+
+The button needs no data, so it is clickable as soon as it appears; before `text` arrives it copies an empty string. If copying fails (for example outside a secure context) the button stays as it is, without an error.
+
+## Themes
+
+Looks like the built-in `Button` and follows the theme.
+
+## Accessibility
+
+- A native `button`, so it works from the keyboard.
+- After copying, the label briefly reads "Copied" and the icon turns into a check mark.
+
+## Related
+
+- [`DownloadButton`](/en/docs/extensions/utilities/download-button).
+- Blocks: [Cards](/en/docs/blocks/cards), [Forms & inputs](/en/docs/blocks/inputs).

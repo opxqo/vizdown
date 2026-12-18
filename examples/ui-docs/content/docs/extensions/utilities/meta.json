@@ -1,0 +1,10 @@
+{
+  "title": "工具",
+  "defaultOpen": true,
+  "pages": [
+    "copy-button",
+    "download-button",
+    "clear-on-change",
+    "json"
+  ]
+}

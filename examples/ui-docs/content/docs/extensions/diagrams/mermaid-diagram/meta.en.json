@@ -1,0 +1,13 @@
+{
+  "title": "MermaidDiagram",
+  "defaultOpen": false,
+  "pages": [
+    "index",
+    "flow",
+    "engineering",
+    "knowledge",
+    "data",
+    "infrastructure",
+    "advanced"
+  ]
+}

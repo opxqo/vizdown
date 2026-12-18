@@ -1,0 +1,9 @@
+{
+  "title": "Diagrams",
+  "defaultOpen": true,
+  "pages": [
+    "semantic-diagram",
+    "mermaid-diagram",
+    "architecture-diagram"
+  ]
+}

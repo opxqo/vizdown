@@ -1,0 +1,51 @@
+---
+title: "DownloadButton"
+description: "Builds a file in the browser and downloads it, with no network request."
+---
+
+<ComponentHeader name="DownloadButton" />
+
+## When to use
+
+OpenUI's actions have no "download". Use it to save a report, configuration or data as a local file; the content is in the program and never goes through a server.
+
+**When not to use it**
+
+- Copying a piece of text: use [`CopyButton`](/en/docs/extensions/utilities/copy-button).
+- A file that lives on a server: open the link with the built-in `@OpenUrl`.
+
+## Signature & parameters
+
+```js
+DownloadButton(label, filename, content, mime?, variant?, size?, icon?)
+```
+
+| Parameter | Type | Notes |
+|---|---|---|
+| `label` | string | Button text |
+| `filename` | string | Name of the saved file, e.g. `report.md` |
+| `content` | string | File content |
+| `mime` | string, optional | Default `text/plain;charset=utf-8` |
+| `variant`, `size` | optional | Same as the built-in `Button` |
+| `icon` | string, optional | A lucide icon name, default `download` |
+
+## Examples
+
+<ComponentExamples name="DownloadButton" />
+
+## Streaming & errors
+
+The button is clickable as soon as it appears; before `content` arrives it downloads an empty file. Without a file name it uses `download.txt`.
+
+## Themes
+
+Looks like the built-in `Button` and follows the theme.
+
+## Accessibility
+
+- A native `button`, so it works from the keyboard.
+
+## Related
+
+- [`CopyButton`](/en/docs/extensions/utilities/copy-button).
+- Blocks: [Data display](/en/docs/blocks/data).

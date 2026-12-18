@@ -1,0 +1,13 @@
+{
+  "title": "InteractiveChart 交互图表",
+  "defaultOpen": false,
+  "pages": [
+    "index",
+    "native",
+    "statistical",
+    "business",
+    "multidimensional",
+    "scientific",
+    "interactive"
+  ]
+}

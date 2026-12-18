@@ -1,0 +1,59 @@
+---
+title: "Meter"
+description: "A half-circle gauge for one reading, with scale, unit and semantic state."
+---
+
+<ComponentHeader name="Meter" />
+
+## When to use
+
+Use it when a reading is best seen against its scale: utilization, completion, margin. Several meters usually sit side by side in a `Grid`.
+
+**When not to use it**
+
+- Just a number: use the built-in `Title` or `Text`.
+- A trend over time: use [`Plot`](/en/docs/extensions/data-visualization/plot).
+
+## Signature & parameters
+
+```js
+m = Meter({label, value, max, min?, unit?, tone?})
+```
+
+| Field | Type | Notes |
+|---|---|---|
+| `label` | string | What the reading is, e.g. "CPU usage" |
+| `value` | finite number | Current reading |
+| `max` | finite number | Top of the scale; must be greater than `min` |
+| `min` | finite number, optional | Bottom of the scale, default 0 |
+| `unit` | string, optional | `%`, `ms`, `¥` and so on; currency symbols go before the number |
+| `tone` | `neutral` \| `success` \| `warning` \| `danger`, optional | Semantic state; the frontend picks the color |
+
+Numbers must be finite and within ±1e15. A reading outside the range stops the arc at either end, while the number still shows the real value.
+
+## Examples
+
+<ComponentExamples name="Meter" />
+
+## Streaming & errors
+
+| State | Display |
+|---|---|
+| Generating | A placeholder while the reading or scale has not arrived or is not valid yet; no reading is ever computed from a missing value |
+| Empty | Stream finished, reading or scale missing, and every field that did arrive is valid: "No data" |
+| Invalid | Stream finished with a wrong spec (unknown field, a color, `max` not above `min`, an unknown `tone`, and so on): a one-line error in its place |
+| Ready | Renders normally |
+
+## Themes
+
+The arc color maps `tone` to the theme's positive, warning and negative tokens; `neutral` uses the theme accent.
+
+## Accessibility
+
+- The meter is an SVG with `role="img"`, labeled with the name and reading, e.g. "CPU usage 31%".
+- `tone` only changes the color; the reading and label are always text.
+
+## Related
+
+- [`Plot`](/en/docs/extensions/data-visualization/plot): often in the same card.
+- Blocks: [Calculators & simulators](/en/docs/blocks/simulators).

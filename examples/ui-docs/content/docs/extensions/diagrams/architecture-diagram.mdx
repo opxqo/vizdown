@@ -1,0 +1,46 @@
+---
+title: "ArchitectureDiagram 架构图"
+description: "早期的分层架构图组件，已由 SemanticDiagram 的层级布局取代。"
+---
+
+<ComponentHeader name="ArchitectureDiagram" />
+
+## 何时使用
+
+**已弃用。** 新程序请用 [`SemanticDiagram`](/docs/extensions/diagrams/semantic-diagram) 的 `hierarchy` 或 `layered` 布局，它支持更多节点形状、连线和 8 套主题。本组件仍保留注册，T003 时期写的旧程序照常渲染。
+
+## 签名与参数
+
+```js
+root = ArchitectureDiagram(title?, layers, caption?)
+```
+
+| 参数 | 类型 | 说明 |
+|---|---|---|
+| `title` | 字符串，可选 | 图上方的小标题 |
+| `layers` | 层数组 | 自上而下的各层；每层有 `title`、`subtitle`、`columns`、`connector`（`arrow` \| `line` \| `none`）和 `items` |
+| `caption` | 字符串，可选 | 图下方的说明 |
+
+**迁移到 SemanticDiagram**：每一层改写成一个分组（`groups`），层里的 `items` 改写成属于该分组的节点（`nodes`），层与层之间的 `connector` 改写成连线（`edges`），布局选 `hierarchy`。
+
+## 示例
+
+<ComponentExamples name="ArchitectureDiagram" />
+
+同一张图用 SemanticDiagram 重写后的效果见[系统架构](/docs/extensions/diagrams/semantic-diagram/architecture)。
+
+## 流式与容错
+
+沿用 T003 的行为：渲染收到的层，不区分生成中、空和无效。弃用组件不再补齐四种显示状态。
+
+## 主题
+
+只有一套固定配色，跟随亮暗模式。
+
+## 无障碍
+
+图形是带标题的 SVG。
+
+## 相关组件与区块
+
+- [`SemanticDiagram`](/docs/extensions/diagrams/semantic-diagram)：替代组件。

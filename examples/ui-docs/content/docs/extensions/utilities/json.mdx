@@ -1,0 +1,49 @@
+---
+title: "@Json 序列化函数"
+description: "把一个值序列化成两空格缩进的 JSON 文本，超过 64 KB 返回空字符串。"
+---
+
+<ComponentHeader name="@Json" />
+
+## 何时使用
+
+用在要把 `$状态` 组成的配置显示成 JSON、或交给 `CopyButton`、`DownloadButton` 的场合。
+
+**何时不用**
+
+- 只想显示几个字段：直接用 `Text` 拼字符串更易读。
+
+## 签名与参数
+
+```js
+json = @Json(value)
+```
+
+| 参数 | 类型 | 说明 |
+|---|---|---|
+| `value` | 任意值 | 要序列化的值 |
+
+- 返回两空格缩进的 JSON 字符串。
+- UTF-8 字节数超过 64 KB、出现循环引用或无法序列化时返回空字符串，不报错；程序可以用 `json == ""` 判断并给出提示。
+- 参数对象只接受 `value`，多余的参数会被拒绝。
+
+## 示例
+
+<ComponentExamples name="@Json" />
+
+## 流式与容错
+
+函数没有显示状态。流式中参与序列化的 `$状态` 还没到达时，对应字段是 `null`。
+
+## 主题
+
+不适用。
+
+## 无障碍
+
+不适用。显示 JSON 时用内置 `Code(json, "json")`，它是可选中、可读屏的文本。
+
+## 相关组件与区块
+
+- [`CopyButton`](/docs/extensions/utilities/copy-button)、[`DownloadButton`](/docs/extensions/utilities/download-button)。
+- 区块：[表单与输入](/docs/blocks/inputs)。

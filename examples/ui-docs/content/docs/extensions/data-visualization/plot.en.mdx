@@ -1,0 +1,71 @@
+---
+title: "Plot"
+description: "Stackable line, area, point and threshold layers that update live with controls and derived values."
+---
+
+<ComponentHeader name="Plot" />
+
+## When to use
+
+Use it when a chart follows sliders or inputs in the same card: the data comes from `$state` and derived values, and lines, thresholds and the current point move live with the controls.
+
+**When not to use it**
+
+- Pie, donut or bar charts: use OpenUI's own `Chart`, or [`InteractiveChart`](/en/docs/extensions/data-visualization/interactive-chart).
+- Statistical types (histogram, box plot, Sankey and so on), a data table or export: use `InteractiveChart`.
+
+## Signature & parameters
+
+```js
+p = Plot({title?, xLabel?, yLabel?, unit?, layers: [...]})
+```
+
+| Field | Type | Notes |
+|---|---|---|
+| `title` | string, optional | Chart title |
+| `xLabel`, `yLabel` | string, optional | Axis names |
+| `unit` | string, optional | Unit of the y values, used in tooltips and threshold labels |
+| `layers` | array, 1 to 3 | Drawn in order, one on top of another |
+
+Each layer:
+
+| Field | Type | Notes |
+|---|---|---|
+| `mark` | `line` \| `area` \| `point` \| `rule` | `rule` draws a horizontal threshold at the value of its `y` field |
+| `data` | array of row objects, at most 500 | Each row is `{field: value}`; `y` values must be numbers; a `rule` layer takes one threshold row, and an empty array means the layer has no data |
+| `x` | field name | Field for the x axis; required except for `rule` |
+| `y` | field name | Field for the y axis |
+| `xType` | `number` \| `category`, optional | Default `number`, in which case `x` values must be numbers |
+| `role` | `highlight`, optional | Emphasizes the current point, such as the slider position |
+
+Numbers must be finite and within ±1e15. The y axis always includes 0 and uses round ticks.
+
+## Examples
+
+<ComponentExamples name="Plot" />
+
+Both examples use the same components; only the data and formulas differ.
+
+## Streaming & errors
+
+| State | Display |
+|---|---|
+| Generating | A placeholder while a layer's data array has not arrived; an explicit empty array does not hold back the other layers |
+| Empty | Stream finished and no layer has data: "No data" |
+| Invalid | Stream finished with a wrong spec (unknown field, a color, a non-numeric `y`, more than 3 layers or 500 rows, and so on): a one-line error in its place |
+| Ready | Renders normally; moving a control only updates the data, so the marker glides |
+
+## Themes
+
+Uses the chart's light and dark tokens: data layers take the palette in order, a `highlight` point reuses the color of the line it marks, and thresholds use the warning color. The model cannot pick colors.
+
+## Accessibility
+
+- The chart canvas has `role="img"`, labeled by `title`, or "Plot" when there is no title.
+- A threshold's value is written as a text label on the line, not shown by color alone.
+
+## Related
+
+- [`Meter`](/en/docs/extensions/data-visualization/meter): often placed in the same card.
+- [`InteractiveChart`](/en/docs/extensions/data-visualization/interactive-chart): the full set of chart types and the toolbar.
+- Blocks: [Calculators & simulators](/en/docs/blocks/simulators).

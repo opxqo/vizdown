@@ -1,6 +1,6 @@
 # T004 — 完整复刻 Semantic SVG Diagram System（30 种语义化矢量图 + 8 套视觉主题 + SVG Diagram Studio）
 
-状态：已完成，待验收　优先级：P0　执行者：Antigravity　前置：T003（已完成，待验收）
+状态：已完成（2026-12-11 合并关闭，不单独验收，见验收记录）　优先级：P0　执行者：Antigravity　前置：T003（已完成，待验收）
 设计：[docs/design.md](../design.md)（D4、D7）、[docs/ui-spec.md](../ui-spec.md)
 
 ## 一句话目标
@@ -112,4 +112,4 @@
 
 ## 验收记录
 
-（待 Claude 验收）
+2026-12-11 合并关闭，不单独验收（用户同意）。本卡的实现已被 T005 重构为统一语义引擎，现行的 SemanticDiagram 再经 T011 按统一规范整理。代码已随 `6b6481e` 提交，后续改动以 T011 / T012 为准。

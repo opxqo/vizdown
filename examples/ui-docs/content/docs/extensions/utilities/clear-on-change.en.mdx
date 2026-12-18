@@ -1,0 +1,47 @@
+---
+title: "ClearOnChange"
+description: "Renders nothing; sets the bound $flag back to false whenever the watched value changes."
+---
+
+<ComponentHeader name="ClearOnChange" />
+
+## When to use
+
+OpenUI's inputs have no "on change" action, so a flag such as "confirmed" or "saved" cannot clear itself when the user edits a field. Put this in the same card as those fields and watch an object made of them.
+
+**When not to use it**
+
+- Changing a flag on a button click: use the built-in `@Set`.
+
+## Signature & parameters
+
+```js
+ClearOnChange(watch, $flag)
+```
+
+| Parameter | Type | Notes |
+|---|---|---|
+| `watch` | any value | What to watch, usually an object made of several `$state` values |
+| `$flag` | boolean `$state` | Set back to false when the watched value changes, if it is true |
+
+It watches the value itself, not its serialization, so editing any field clears the flag even when the configuration is too large and `@Json` returns an empty string.
+
+## Examples
+
+<ComponentExamples name="ClearOnChange" />
+
+## Streaming & errors
+
+It renders nothing, so it has no display states. When it first appears it only records the current value and does not clear the flag.
+
+## Themes
+
+Not applicable.
+
+## Accessibility
+
+Not applicable: it renders nothing. The flag it clears should be shown as text (for example a "Confirmed" badge that disappears), not by color alone.
+
+## Related
+
+- Blocks: [Forms & inputs](/en/docs/blocks/inputs).

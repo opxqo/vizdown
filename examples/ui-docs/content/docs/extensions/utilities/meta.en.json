@@ -1,0 +1,10 @@
+{
+  "title": "Utilities",
+  "defaultOpen": true,
+  "pages": [
+    "copy-button",
+    "download-button",
+    "clear-on-change",
+    "json"
+  ]
+}

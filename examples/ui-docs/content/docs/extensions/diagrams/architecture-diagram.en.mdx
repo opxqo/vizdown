@@ -1,0 +1,46 @@
+---
+title: "ArchitectureDiagram"
+description: "The early layered architecture diagram, superseded by the hierarchy layout of SemanticDiagram."
+---
+
+<ComponentHeader name="ArchitectureDiagram" />
+
+## When to use
+
+**Deprecated.** New programs should use the `hierarchy` or `layered` layout of [`SemanticDiagram`](/en/docs/extensions/diagrams/semantic-diagram), which supports more node shapes, edges and 8 themes. This component stays registered so programs written in the T003 days still render.
+
+## Signature & parameters
+
+```js
+root = ArchitectureDiagram(title?, layers, caption?)
+```
+
+| Parameter | Type | Notes |
+|---|---|---|
+| `title` | string, optional | Small heading above the diagram |
+| `layers` | array of layers | Top to bottom; each has `title`, `subtitle`, `columns`, `connector` (`arrow` \| `line` \| `none`) and `items` |
+| `caption` | string, optional | Note below the diagram |
+
+**Migrating to SemanticDiagram**: turn each layer into a group (`groups`), the layer's `items` into nodes in that group (`nodes`), and the `connector` between layers into edges (`edges`); pick the `hierarchy` layout.
+
+## Examples
+
+<ComponentExamples name="ArchitectureDiagram" />
+
+The same diagram rewritten with SemanticDiagram is on the [Architecture](/en/docs/extensions/diagrams/semantic-diagram/architecture) page.
+
+## Streaming & errors
+
+Keeps its T003 behavior: it renders the layers it receives and does not tell generating, empty and invalid apart. Deprecated components do not get the four display states.
+
+## Themes
+
+One fixed palette that follows light and dark mode.
+
+## Accessibility
+
+The diagram is an SVG with a title.
+
+## Related
+
+- [`SemanticDiagram`](/en/docs/extensions/diagrams/semantic-diagram): the replacement.

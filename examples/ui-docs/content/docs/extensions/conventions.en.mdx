@@ -1,0 +1,59 @@
+---
+title: "Conventions"
+description: "What every extension follows: semantic data, signatures, the four display states, toolbars, themes, accessibility and naming."
+---
+
+These are the conventions every extension follows. A new component must meet each one; component pages only note where they differ.
+
+## The model supplies semantic data only
+
+The model outputs meaning, not styling (design decision D4):
+
+- Allowed: data, field names, labels, units, and a few semantic roles such as `tone: "warning"` or `role: "highlight"`.
+- Not allowed: colors, pixels, coordinates, fonts, CSS or HTML. Schemas are strict objects, so extra fields are rejected.
+- Statistics (bins, quartiles, densities), axis ticks and layout coordinates are computed in the frontend.
+
+## Signatures
+
+| Style | Used for | Example |
+|---|---|---|
+| Positional arguments first, optional settings in a final `options` object | Components with few, fixed parameters | `InteractiveChart(chartType, data, options?)` |
+| A single `spec` object | Components with nested structure and many fields | `Plot({layers: [...]})`, `Meter({label, value, max})` |
+| Positional arguments matching the built-in `Button` | Action components | `CopyButton(label, text, variant?, size?)` |
+
+Component names are PascalCase; function names start with `@`. The signature and field notes also go into the component description, so the prompt from `library.prompt()` lets the model write them correctly.
+
+## Four display states
+
+A program arrives piece by piece while it streams, so every component tells these four cases apart, and none of them is ever a blank area (D5):
+
+| State | When | Display |
+|---|---|---|
+| Generating | Streaming or editing; parameters incomplete or not valid yet | Keep the last valid result with an "Editing" note; a fixed-height placeholder until there is one |
+| Empty | Stream finished, valid shape, genuinely no data | "No data" |
+| Invalid | Stream finished, parameters are wrong | A one-line error in the component's place, in the theme's warning color; it keeps the last valid result, with the error above it, if there is one |
+| Ready | Parameters complete and valid | Renders normally |
+
+- A reading or graphic is never computed from a missing value.
+- An error only affects the component's own place; everything else in the card renders as usual.
+
+## Toolbar
+
+Components that draw something show a toolbar on hover, offering what they support: copy source, download image, view data table, zoom. Every toolbar button has a text label.
+
+## Themes
+
+- All colors come from the light and dark theme tokens and follow the page or the enclosing card.
+- A component's own palettes (5 for charts, 8 for semantic diagrams) are picked with a semantic parameter such as `options.theme`, never with color values.
+
+## Accessibility baseline
+
+- Graphic areas have an accessible label: `role="img"` with a title, or a description the component generates.
+- Interactive controls work from the keyboard; buttons have text or an `aria-label`.
+- States are never told apart by color alone; there is always text or an icon too.
+
+## Naming and status
+
+- A component page lives at `/docs/extensions/<category>/<component-name-in-kebab-case>`.
+- Example IDs are a public interface and never change once published; new examples use `<component-prefix>-<two-digit-number>-<short-name>`.
+- Every component has a status in the [catalog](/en/docs/extensions): stable, beta, experimental or deprecated. Deprecated components stay registered so old programs still render, and their page names the replacement.

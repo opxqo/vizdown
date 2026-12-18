@@ -1,0 +1,13 @@
+{
+  "title": "SemanticDiagram 语义矢量图",
+  "defaultOpen": false,
+  "pages": [
+    "index",
+    "studio",
+    "architecture",
+    "workflow",
+    "structure",
+    "algorithms",
+    "analytics"
+  ]
+}

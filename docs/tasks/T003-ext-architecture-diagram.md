@@ -1,6 +1,6 @@
 # T003 — 基于 library.extend() 复刻 ChatGPT 9.2 系统架构图拓展组件（ArchitectureDiagram）
 
-状态：已完成，待验收　优先级：P0　执行者：Antigravity　前置：T001、T002（已完成，待验收）
+状态：已完成（2026-12-11 合并关闭，不单独验收，见验收记录）　优先级：P0　执行者：Antigravity　前置：T001、T002（已完成，待验收）
 设计：[docs/design.md](../design.md)（D4、D7）、[docs/ui-spec.md](../ui-spec.md)
 
 ## 一句话目标
@@ -95,4 +95,4 @@
 
 ## 验收记录
 
-（待 Claude 验收）
+2026-12-11 合并关闭，不单独验收（用户同意）。ArchitectureDiagram 已在 T011 标为 deprecated，由 SemanticDiagram 取代，只为旧程序保留。代码已随 `6b6481e` 提交，后续改动以 T011 / T012 为准。

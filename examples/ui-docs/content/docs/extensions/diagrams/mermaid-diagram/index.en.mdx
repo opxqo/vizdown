@@ -1,0 +1,74 @@
+---
+title: "Usage & API"
+description: Declarative Mermaid 12.x diagram suite featuring a 1:1 ChatGPT deep-blue rounded theme, 8 visual styles, and streaming-safe rendering.
+---
+
+<ComponentHeader name="MermaidDiagram" />
+
+## When to use
+
+Use it when the model or author already has Mermaid text, or when the diagram needs the standard notation of engineering docs: flows, sequences, state machines, class and entity-relationship diagrams, C4, Gantt charts, timelines. Mainstream models write Mermaid very reliably, so it is the cheapest to adopt.
+
+**When not to use it**
+
+- An editorial, finely typeset graphic: use [`SemanticDiagram`](/en/docs/extensions/diagrams/semantic-diagram).
+- Numbers: use [`InteractiveChart`](/en/docs/extensions/data-visualization/interactive-chart).
+
+## Signature & parameters
+
+While Semantic Diagrams focus on bespoke editorial infographics compiled from structured JSON specs, the **Mermaid Diagrams** suite wraps the official `mermaid` 12.4.1 engine in a unified `MermaidDiagram(code, options?)` component tailored for engineering diagrams, complex workflows, sequence charts, UML, C4 models, and standard Markdown compatibility:
+
+1. **Zero-Friction Declarative DSL**: Accepts standard Mermaid syntax natively understood by every major LLM.
+2. **1:1 ChatGPT Native Theme + 8 Visual Styles**: Defaults to ChatGPT's signature rounded deep-blue nodes and pill edge labels, alongside official Default, Dark, Forest, Neutral, Hand-drawn, Neo, and Tech Minimal presets.
+3. **Streaming-Safe & Interactive**: Retains the last valid SVG while incomplete syntax streams in (zero blank flashes or red error bombs), with built-in zoom controls and one-click code copy.
+
+```js
+root = MermaidDiagram(code, options)
+```
+
+| Prop | Purpose | Details |
+|---|---|---|
+| `code` | Mermaid DSL source | Supports flowchart, sequenceDiagram, classDiagram, erDiagram, C4, gantt, sankey, radar, architecture, etc. |
+| `options.theme` | Theme preset | `chatgpt` (default), `default`, `dark`, `forest`, `neutral`, `tech` |
+| `options.look` | Rendering look | `classic`, `handDrawn` (rough sketch), or `neo` (modern depth) |
+| `options.title` / `caption` | Labels | Optional header label and explanatory footer caption |
+
+## Examples
+
+<ComponentExamples name="MermaidDiagram" />
+
+More examples, one page per family:
+
+- **[Flow & Sequence](/en/docs/extensions/diagrams/mermaid-diagram/flow)**: 01–07 (Flowchart, Horizontal Flowchart, Subgraph, Sequence, Advanced Sequence, State Machine, DAG)
+- **[Engineering & Modeling](/en/docs/extensions/diagrams/mermaid-diagram/engineering)**: 08–14, 31–33 (Class, ER, Requirement, Git Graph, C4 Context, Container, Deployment, Component and Dynamic views, UML Use Case)
+- **[Knowledge & Planning](/en/docs/extensions/diagrams/mermaid-diagram/knowledge)**: 15–19 (Mindmap, Timeline, Gantt, User Journey, Kanban)
+- **[Data & Charts](/en/docs/extensions/diagrams/mermaid-diagram/data)**: 20–26, 34–35 (Pie, XY Bar, Combined XY, Quadrant, Sankey, Radar, Treemap, XY Line, Venn)
+- **[Infrastructure & Architecture](/en/docs/extensions/diagrams/mermaid-diagram/infrastructure)**: 27–30, 36–38 (Cloud Architecture, Ishikawa, Packet, Unified Rendering Architecture, Block, File Tree, Swimlane)
+- **[Advanced Modeling](/en/docs/extensions/diagrams/mermaid-diagram/advanced)**: 39–44 (Wardley, Cynefin, Event Modeling, Agentflow, Railroad, Version Info)
+
+## Streaming & errors
+
+Follows the four display states in the [conventions](/en/docs/extensions/conventions#four-display-states):
+
+| State | Display |
+|---|---|
+| Generating | While the syntax is unfinished, keeps the last valid diagram with an "Editing" note; a placeholder until there is one |
+| Empty | Stream finished with empty code: "No data" |
+| Invalid | Stream finished and Mermaid fails to parse: a one-line error above the diagram, including Mermaid's message, which keeps the last valid diagram if there is one |
+| Ready | Renders normally |
+
+## Themes
+
+All 8 previews below render the exact same Mermaid flowchart while switching only `theme` and `look`:
+
+<MermaidThemesGallery />
+
+## Accessibility
+
+- Mermaid's `accTitle` and `accDescr` become the SVG's accessible title and description.
+- The zoom and copy buttons have text labels.
+
+## Related
+
+- [`SemanticDiagram`](/en/docs/extensions/diagrams/semantic-diagram): editorial semantic diagrams.
+- [`InteractiveChart`](/en/docs/extensions/data-visualization/interactive-chart): numeric charts.

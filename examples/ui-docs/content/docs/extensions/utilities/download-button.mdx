@@ -1,0 +1,51 @@
+---
+title: "DownloadButton 下载按钮"
+description: "在浏览器里生成文件并下载，不发网络请求。"
+---
+
+<ComponentHeader name="DownloadButton" />
+
+## 何时使用
+
+OpenUI 的动作里没有「下载」。需要把报告、配置或数据存成本地文件时用它，文件内容就在程序里，不经过服务器。
+
+**何时不用**
+
+- 只想复制一段文本：用 [`CopyButton`](/docs/extensions/utilities/copy-button)。
+- 文件在服务器上：用内置的 `@OpenUrl` 打开链接。
+
+## 签名与参数
+
+```js
+DownloadButton(label, filename, content, mime?, variant?, size?, icon?)
+```
+
+| 参数 | 类型 | 说明 |
+|---|---|---|
+| `label` | 字符串 | 按钮文字 |
+| `filename` | 字符串 | 保存的文件名，如 `report.md` |
+| `content` | 字符串 | 文件内容 |
+| `mime` | 字符串，可选 | 默认 `text/plain;charset=utf-8` |
+| `variant`、`size` | 可选 | 与内置 `Button` 相同 |
+| `icon` | 字符串，可选 | lucide 图标名，默认 `download` |
+
+## 示例
+
+<ComponentExamples name="DownloadButton" />
+
+## 流式与容错
+
+按钮随程序出现即可点击；`content` 还没到达时下载空文件。没有文件名时用 `download.txt`。
+
+## 主题
+
+外观与内置 `Button` 一致，跟随主题。
+
+## 无障碍
+
+- 是原生 `button`，可以用键盘触发。
+
+## 相关组件与区块
+
+- [`CopyButton`](/docs/extensions/utilities/copy-button)。
+- 区块：[数据展示](/docs/blocks/data)。

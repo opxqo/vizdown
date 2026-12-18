@@ -1,0 +1,22 @@
+---
+title: "Overview"
+description: "The catalog of every extension: grouped by purpose into data visualization, diagrams and utilities, with status, purpose and the version that introduced each."
+---
+
+Extensions are the components and functions Vizdown registers on top of OpenUI's built-in components. They are written exactly like built-ins and go straight into an OpenUI Lang program inside a ```` ```viz ```` fence.
+
+They are grouped by **purpose**, not by rendering engine: go to "Data visualization" for a trend, to "Diagrams" for a flow. The engine is listed in each component page's header for reference. Finished examples built from components live under [Blocks](/en/docs/blocks).
+
+## Catalog
+
+<ExtensionCatalog />
+
+## Status labels
+
+Every component page shows a lifecycle status in its header:
+
+<StatusLegend />
+
+## Shared conventions
+
+Every extension follows the same [conventions](/en/docs/extensions/conventions): the model supplies semantic data only, how parameters are written, the four display states while streaming and on errors, and the baseline for themes and accessibility. Component pages only note where they differ.

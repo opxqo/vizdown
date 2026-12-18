@@ -1,0 +1,49 @@
+---
+title: "@Json"
+description: "Serializes a value as JSON indented by two spaces; returns an empty string above 64 KB."
+---
+
+<ComponentHeader name="@Json" />
+
+## When to use
+
+Use it to show a configuration made of `$state` values as JSON, or to hand it to `CopyButton` or `DownloadButton`.
+
+**When not to use it**
+
+- Showing a few fields: a `Text` with a joined string reads better.
+
+## Signature & parameters
+
+```js
+json = @Json(value)
+```
+
+| Parameter | Type | Notes |
+|---|---|---|
+| `value` | any value | What to serialize |
+
+- Returns a JSON string indented by two spaces.
+- Above 64 KB of UTF-8, with a cycle, or when the value cannot be serialized, it returns an empty string instead of an error; a program can test `json == ""` and show a note.
+- The argument object takes `value` only; extra arguments are rejected.
+
+## Examples
+
+<ComponentExamples name="@Json" />
+
+## Streaming & errors
+
+A function has no display states. While streaming, a `$state` that has not arrived serializes as `null`.
+
+## Themes
+
+Not applicable.
+
+## Accessibility
+
+Not applicable. Show JSON with the built-in `Code(json, "json")`, which is selectable, screen-readable text.
+
+## Related
+
+- [`CopyButton`](/en/docs/extensions/utilities/copy-button), [`DownloadButton`](/en/docs/extensions/utilities/download-button).
+- Blocks: [Forms & inputs](/en/docs/blocks/inputs).

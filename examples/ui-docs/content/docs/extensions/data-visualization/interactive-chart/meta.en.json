@@ -1,0 +1,13 @@
+{
+  "title": "InteractiveChart",
+  "defaultOpen": false,
+  "pages": [
+    "index",
+    "native",
+    "statistical",
+    "business",
+    "multidimensional",
+    "scientific",
+    "interactive"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Data visualization",
+  "defaultOpen": true,
+  "pages": [
+    "interactive-chart",
+    "plot",
+    "meter"
+  ]
+}

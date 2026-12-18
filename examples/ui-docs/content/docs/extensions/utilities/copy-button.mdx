@@ -1,0 +1,52 @@
+---
+title: "CopyButton 复制按钮"
+description: "把一段文本复制到剪贴板，按钮短暂显示「已复制」。"
+---
+
+<ComponentHeader name="CopyButton" />
+
+## 何时使用
+
+OpenUI 的动作里没有「复制」。需要让读者一键复制提示词、配置、代码或结果时用它。
+
+**何时不用**
+
+- 要把内容存成文件：用 [`DownloadButton`](/docs/extensions/utilities/download-button)。
+- 要把内容发给助手继续对话：用内置的 `@ToAssistant` 动作。
+
+## 签名与参数
+
+```js
+CopyButton(label, text, variant?, size?, icon?, block?)
+```
+
+| 参数 | 类型 | 说明 |
+|---|---|---|
+| `label` | 字符串 | 按钮文字 |
+| `text` | 字符串 | 要复制的内容，可以是 `$状态` 或派生值 |
+| `variant` | `solid` \| `outline` \| `soft` \| `ghost`，可选 | 与内置 `Button` 相同 |
+| `size` | `sm` \| `md` \| `lg`，可选 | 与内置 `Button` 相同 |
+| `icon` | 字符串，可选 | lucide 图标名，默认 `copy` |
+| `block` | 布尔，可选 | 占满整行 |
+
+## 示例
+
+<ComponentExamples name="CopyButton" />
+
+## 流式与容错
+
+按钮本身不依赖数据，随程序出现即可点击；`text` 还没到达时复制空字符串。复制失败（例如非安全上下文）时按钮不变，不报错。
+
+## 主题
+
+外观与内置 `Button` 一致，跟随主题。
+
+## 无障碍
+
+- 是原生 `button`，可以用键盘触发。
+- 复制成功后按钮文字短暂变成「已复制」，图标同时变成对勾。
+
+## 相关组件与区块
+
+- [`DownloadButton`](/docs/extensions/utilities/download-button)。
+- 区块：[信息卡片](/docs/blocks/cards)、[表单与输入](/docs/blocks/inputs)。

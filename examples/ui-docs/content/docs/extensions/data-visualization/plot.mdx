@@ -1,0 +1,71 @@
+---
+title: "Plot 组合图"
+description: "可叠加的折线、面积、散点和阈值线图层，跟着控件和派生值实时更新。"
+---
+
+<ComponentHeader name="Plot" />
+
+## 何时使用
+
+用在图表要和同一张卡里的滑块、输入框联动的场合：数据来自 `$状态` 和派生值，曲线、阈值线和当前点随控件实时移动。
+
+**何时不用**
+
+- 需要饼图、环形图、柱图：用 OpenUI 自带的 `Chart`，或 [`InteractiveChart`](/docs/extensions/data-visualization/interactive-chart)。
+- 需要统计类型（直方图、箱线图、桑基图等）、数据表和导出：用 `InteractiveChart`。
+
+## 签名与参数
+
+```js
+p = Plot({title?, xLabel?, yLabel?, unit?, layers: [...]})
+```
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `title` | 字符串，可选 | 图表标题 |
+| `xLabel`、`yLabel` | 字符串，可选 | 坐标轴名称 |
+| `unit` | 字符串，可选 | y 值单位，用于提示框和阈值线标签 |
+| `layers` | 数组，1 到 3 层 | 按顺序叠加绘制 |
+
+每一层：
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `mark` | `line` \| `area` \| `point` \| `rule` | `rule` 在 `y` 字段的值处画一条水平阈值线 |
+| `data` | 行对象数组，最多 500 行 | 每行是 `{字段: 值}`；`y` 字段的值必须是数字；`rule` 层放一行阈值，空数组表示这一层没有数据 |
+| `x` | 字段名 | 横轴取哪个字段；除 `rule` 外必填 |
+| `y` | 字段名 | 纵轴取哪个字段 |
+| `xType` | `number` \| `category`，可选 | 默认 `number`，此时 `x` 的值必须是数字 |
+| `role` | `highlight`，可选 | 强调当前点，比如滑块所在位置 |
+
+数值都必须是有限数，且在 ±1e15 以内。纵轴总是包含 0，并取整齐的刻度。
+
+## 示例
+
+<ComponentExamples name="Plot" />
+
+两个示例用的是同一套组件，只换了数据和公式。
+
+## 流式与容错
+
+| 状态 | 显示 |
+|---|---|
+| 生成中 | 有图层的数据数组还没到达时显示占位骨架；显式的空数组不会挡住其他图层 |
+| 空 | 流式结束后所有图层都没有数据：显示「暂无数据」 |
+| 无效 | 流式结束后参数不合法（未知字段、颜色、`y` 不是数字、超过 3 层或 500 行等）：在组件位置显示一行错误说明 |
+| 就绪 | 正常渲染；拖动控件时只更新数据，定位点平滑移动 |
+
+## 主题
+
+使用图表的亮暗 token：数据层按顺序取调色板，`highlight` 点沿用它所标记那条线的颜色，阈值线用警示色。模型不能指定颜色。
+
+## 无障碍
+
+- 图表画布是 `role="img"`，以 `title` 作为读屏标签；没有标题时读出「Plot」。
+- 阈值线的数值以文字标签写在线上，不只靠颜色。
+
+## 相关组件与区块
+
+- [`Meter`](/docs/extensions/data-visualization/meter)：常和 Plot 放在同一张卡里。
+- [`InteractiveChart`](/docs/extensions/data-visualization/interactive-chart)：完整的图表类型和工具条。
+- 区块：[计算与模拟](/docs/blocks/simulators)。

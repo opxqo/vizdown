@@ -28,6 +28,7 @@
 | [assistant-ui/assistant-ui](https://github.com/assistant-ui/assistant-ui) | 聊天外壳，主要集成目标 |
 | [mdocui/mdocui](https://github.com/mdocui/mdocui)、[domuk-k/c0](https://github.com/domuk-k/c0) | Markdown 内联组件标签、面向小模型的流式修复 |
 | [ant-design/x](https://github.com/ant-design/x)、[richardgill/llm-ui](https://github.com/richardgill/llm-ui) | 企业级聊天组件、Headless 流式节流 |
+| [affectUI](https://www.affectui.com)（[flohoeller/affectui](https://github.com/flohoeller/affectui)，仓库 MIT） | **只作视觉参考**：`examples/ui-docs` 的文档外壳和示例预览框（2026-12-09）按它的文档站版式、尺寸和配色重写。仓库的 MIT 只覆盖组件代码，不含网站样式表，所以没有复制它的 CSS、Logo 或文案，样式在 `app/styles/docs-shell.css` 自己写 |
 
 <!-- 拉取后每个项目补一节，格式：
 
