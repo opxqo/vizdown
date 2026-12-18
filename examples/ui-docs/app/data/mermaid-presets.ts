@@ -1,9 +1,9 @@
-import type { MermaidDiagramSpec } from '@/extensions/mermaid/schema';
+import type { MermaidDiagramSpec } from '@vizdown/spec';
 
 export interface MermaidPreset {
   index: string;
   id: string;
-  category: 'flow' | 'engineering' | 'knowledge' | 'data' | 'infrastructure';
+  category: 'flow' | 'engineering' | 'knowledge' | 'data' | 'infrastructure' | 'advanced';
   nameZh: string;
   nameEn: string;
   noteZh: string;
@@ -729,6 +729,326 @@ Code,Shell Runner,8`,
     SVG --> UI
     OUI --> UI`,
     },
+  },
+
+  // 31–33 Engineering & Modeling
+  {
+    index: '31',
+    id: 'mmd-31-c4-component',
+    category: 'engineering',
+    nameZh: '组件架构图',
+    nameEn: 'C4 Component Diagram',
+    noteZh: '展示智能体运行时内任务规划、工具调度与记忆管理的依赖。',
+    noteEn: 'Shows the planner, tool manager, and memory manager inside the agent runtime.',
+    keyword: 'C4Component',
+    spec: {
+      code: `C4Component
+    title Agent Runtime Components
+    Container_Boundary(runtime, "Agent Runtime") {
+      Component(planner, "Planner", "Python", "Breaks down tasks")
+      Component(tools, "Tool Manager", "Python", "Runs tools")
+      Component(memory, "Memory Manager", "Python", "Keeps context")
+    }
+    Rel(planner, tools, "Dispatches")
+    Rel(planner, memory, "Reads context")
+    Rel(tools, memory, "Stores results")
+    UpdateRelStyle(planner, tools, $offsetX="-32", $offsetY="-19")
+    UpdateRelStyle(planner, memory, $offsetX="12")
+    UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="1")`,
+    },
+  },
+  {
+    index: '32',
+    id: 'mmd-32-c4-dynamic',
+    category: 'engineering',
+    nameZh: '动态架构图',
+    nameEn: 'C4 Dynamic Diagram',
+    noteZh: '按四个步骤标出任务提交、运行时推理和结果回传。',
+    noteEn: 'Traces task submission, inference, and the streamed result in four steps.',
+    keyword: 'C4Dynamic',
+    spec: {
+      code: `C4Dynamic
+    title Agent Task Execution
+    Person(user, "User")
+    Container(ui, "Web UI", "React")
+    Container(runtime, "Agent Runtime", "Python")
+    System_Ext(model, "Model API")
+    RelIndex(1, user, ui, "Submits task")
+    RelIndex(2, ui, runtime, "Starts run")
+    RelIndex(3, runtime, model, "Requests inference")
+    RelIndex(4, runtime, ui, "Streams result")
+    UpdateRelStyle(user, ui, $offsetX="-43", $offsetY="-20")
+    UpdateRelStyle(ui, runtime, $offsetX="-35", $offsetY="-24")
+    UpdateRelStyle(runtime, model, $offsetX="-46", $offsetY="-57")
+    UpdateRelStyle(runtime, ui, $offsetX="14", $offsetY="22")
+    UpdateLayoutConfig($c4ShapeInRow="2")`,
+    },
+  },
+  {
+    index: '33',
+    id: 'mmd-33-usecase',
+    category: 'engineering',
+    nameZh: '用例图',
+    nameEn: 'UML Use Case Diagram',
+    noteZh: '区分用户与管理员在智能体平台上的用例。',
+    noteEn: 'Separates user and administrator use cases for the agent platform.',
+    keyword: 'usecase-beta',
+    spec: {
+      code: `usecase-beta
+    direction LR
+    actor User
+    actor Admin
+    systemBoundary "Agent Platform"
+      submit("Submit Task")
+      chat("Chat with Agent")
+      tools("Manage Tools")
+      logs("View Logs")
+    end
+    User --> submit
+    User --> chat
+    Admin --> tools
+    Admin --> logs`,
+    },
+  },
+
+  // 34–35 Data & Charts
+  {
+    index: '34',
+    id: 'mmd-34-xy-line',
+    category: 'data',
+    nameZh: '折线图',
+    nameEn: 'XY Line Chart',
+    noteZh: '在零至五百毫秒的坐标轴上呈现半年平均响应延迟。',
+    noteEn: 'Shows six months of average response latency on a 0–500 ms scale.',
+    keyword: 'xychart-beta',
+    spec: {
+      code: `xychart-beta
+    title "Average Response Latency"
+    x-axis [Jul, Aug, Sep, Oct, Nov, Dec]
+    y-axis "Latency (ms)" 0 --> 500
+    line [420, 360, 385, 295, 240, 210]`,
+    },
+  },
+  {
+    index: '35',
+    id: 'mmd-35-venn',
+    category: 'data',
+    nameZh: '韦恩图',
+    nameEn: 'Venn Diagram',
+    noteZh: '通过模型、调度框架与工具的交集说明智能体的能力来源。',
+    noteEn: 'Maps agent capabilities to the overlaps between the model, harness, and tools.',
+    keyword: 'venn-beta',
+    spec: {
+      code: `venn-beta
+    title AI Agent Capabilities
+    set Model
+    set Harness
+    set Tools
+    union Model,Harness["Planning"]
+    union Harness,Tools["Execution"]
+    union Model,Tools["Function Calling"]
+    union Model,Harness,Tools["AI Agent"]`,
+    },
+  },
+
+  // 36–38 Infrastructure
+  {
+    index: '36',
+    id: 'mmd-36-block',
+    category: 'infrastructure',
+    nameZh: '块状架构图',
+    nameEn: 'Block Diagram',
+    noteZh: '按层排列前端、网关、智能体模块与底层服务，并标出依赖。',
+    noteEn: 'Lays out the frontend, gateway, agent modules, and backing services in rows.',
+    keyword: 'block-beta',
+    spec: {
+      code: `block-beta
+    columns 4
+    frontend["React Frontend"]:4
+    gateway["FastAPI Gateway"]:4
+    planner["Planner"] tools["Tools"] memory["Memory"]:2
+    model["LLM Provider"] database["Database"] redis["Redis"] vectors["Vector DB"]
+    frontend --> gateway
+    gateway --> planner
+    gateway --> tools
+    gateway --> memory
+    planner --> model
+    tools --> database
+    memory --> redis
+    memory --> vectors`,
+    },
+  },
+  {
+    index: '37',
+    id: 'mmd-37-treeview',
+    category: 'infrastructure',
+    nameZh: '文件目录树',
+    nameEn: 'File Tree View',
+    noteZh: '展开智能体平台的前后端目录及部署文件。',
+    noteEn: 'Expands the frontend and backend folders and deployment files.',
+    keyword: 'treeView-beta',
+    spec: {
+      code: `treeView-beta
+    agent-platform/
+      frontend/
+        src/
+          components/
+          hooks/
+          renderers/
+      backend/
+        agents/
+        tools/
+        schemas/
+      docker-compose.yml
+      README.md`,
+    },
+  },
+  {
+    index: '38',
+    id: 'mmd-38-swimlane',
+    category: 'infrastructure',
+    nameZh: '泳道图',
+    nameEn: 'Swimlane Diagram',
+    noteZh: '分泳道追踪用户、前端和智能体之间的任务交接。',
+    noteEn: 'Tracks handoffs among the user, frontend, and agent.',
+    keyword: 'swimlane-beta',
+    spec: {
+      code: `swimlane-beta TB
+    subgraph User
+      submit[Submit Task]
+      review[Review Report]
+    end
+    subgraph Frontend
+      send[Send Request]
+      render[Render Result]
+    end
+    subgraph Agent
+      plan[Plan Task]
+      execute[Execute Tools]
+    end
+    submit --> send --> plan --> execute --> render --> review`,
+    },
+  },
+
+  // 39–44 Advanced Modeling
+  {
+    index: '39',
+    id: 'mmd-39-wardley',
+    category: 'advanced',
+    nameZh: '沃德利战略地图',
+    nameEn: 'Wardley Map',
+    noteZh: '按演进程度和用户可见性定位智能体平台的技术依赖。',
+    noteEn: 'Positions agent platform dependencies by evolution and user visibility.',
+    keyword: 'wardley-beta',
+    spec: {
+      code: `wardley-beta
+    title AI Agent Technology Strategy
+    size [720, 390]
+    evolution Genesis -> Custom Built -> Product -> Commodity
+    anchor User Experience [0.91, 0.31]
+    component Agent Harness [0.70, 0.40]
+    component Model API [0.53, 0.67]
+    component Vector Database [0.37, 0.57]
+    component Cloud Hosting [0.16, 0.84] label [-13, 20]
+    User Experience -> Agent Harness
+    Agent Harness -> Model API
+    Agent Harness -> Vector Database
+    Model API -> Cloud Hosting
+    Vector Database -> Cloud Hosting`,
+    },
+  },
+  {
+    index: '40',
+    id: 'mmd-40-cynefin',
+    category: 'advanced',
+    nameZh: '塞纳芬决策框架图',
+    nameEn: 'Cynefin Framework',
+    noteZh: '把自主研究、架构设计、生产故障与常规请求分到五个决策情境。',
+    noteEn: 'Places research, architecture, incidents, and routine requests in five decision domains.',
+    keyword: 'cynefin-beta',
+    spec: {
+      code: `cynefin-beta
+    title Agent Decision Framework
+    complex
+      "Autonomous Research"
+    complicated
+      "System Architecture"
+    chaotic
+      "Production Outage"
+    clear
+      "Standard API Requests"
+    confusion
+      "Unclear Goal"`,
+    },
+  },
+  {
+    index: '41',
+    id: 'mmd-41-eventmodeling',
+    category: 'advanced',
+    nameZh: '事件建模图',
+    nameEn: 'Event Modeling',
+    noteZh: '沿时间线追踪提交任务、工具完成、生成报告和结果预览。',
+    noteEn: 'Follows task submission, tool completion, report creation, and result preview over time.',
+    keyword: 'eventmodeling',
+    spec: {
+      code: `eventmodeling
+    tf 01 ui ChatInterface
+    tf 02 cmd SubmitTask
+    tf 03 evt TaskCreated
+    tf 04 pcr ExecuteAgent
+    tf 05 evt ToolCompleted
+    tf 06 evt ReportGenerated
+    tf 07 rmo TaskResult
+    tf 08 ui ResultPreview`,
+    },
+  },
+  {
+    index: '42',
+    id: 'mmd-42-agentflow',
+    category: 'advanced',
+    nameZh: '智能体专用流程图',
+    nameEn: 'Agentflow Diagram',
+    noteZh: '把请求交给研究与编程智能体，在两段流程完成后交付报告。',
+    noteEn: 'Passes a request through research and coding agents to produce a final report.',
+    keyword: 'agentflow-beta',
+    spec: {
+      code: `agentflow-beta TB
+    request["User Request"]@{ shape: input }
+    flow research["Research Agent"]
+      gather["Gather evidence"]@{ shape: task }
+    end
+    flow coding["Coding Agent"]
+      check["Validate findings"]@{ shape: task }
+    end
+    report["Final Report"]@{ shape: action }
+    request --> research --> coding --> report`,
+    },
+  },
+  {
+    index: '43',
+    id: 'mmd-43-railroad',
+    category: 'advanced',
+    nameZh: '铁路语法图',
+    nameEn: 'Railroad Diagram',
+    noteZh: '以铁路语法图展示命令的可选开关与三个动作分支。',
+    noteEn: 'Visualizes a command with an optional flag and three alternative actions.',
+    keyword: 'railroad-ebnf-beta',
+    spec: {
+      code: `railroad-ebnf-beta
+    command = "agent", action, ["--verbose"];
+    action = "run" | "stop" | "status";`,
+    },
+  },
+  {
+    index: '44',
+    id: 'mmd-44-info',
+    category: 'advanced',
+    nameZh: '版本信息图',
+    nameEn: 'Mermaid Version Info',
+    noteZh: '直接显示当前渲染引擎的版本。',
+    noteEn: 'Displays the version reported by the installed rendering engine.',
+    keyword: 'info',
+    spec: { code: 'info' },
   },
 ];
 
