@@ -1,0 +1,70 @@
+---
+title: "表单与输入"
+description: "输入框、选择器、单选多选、检查清单、滑块、日期选择与联动配置面板（15–24）。"
+---
+
+## 15. 单行输入框
+
+<OpenUIPreview id="genui-15" />
+
+输入内容会实时更新下方文本。
+
+## 16. 多行文本输入框
+
+<OpenUIPreview id="genui-16" />
+
+适合提示词编辑、需求填写、代码输入和文本修改。
+
+## 17. 下拉选择器
+
+<OpenUIPreview id="genui-17" />
+
+这里只是在设置示例 Agent 的模型供应商，并不会改变当前 ChatGPT 模型。
+
+## 18. 分段选择器
+
+<OpenUIPreview id="genui-18" />
+
+适合多个互斥选项之间的快速切换。
+
+## 19. 单选框
+
+<OpenUIPreview id="genui-19" />
+
+适合需要说明选项差异的单选场景。
+
+## 20. 多选框
+
+<OpenUIPreview id="genui-20" />
+
+## 21. 任务检查清单
+
+<OpenUIPreview id="genui-21" />
+
+与普通 Markdown 任务清单不同，这里的复选框可以实际修改状态，并与进度条联动。
+
+## 22. 滑块控件
+
+<OpenUIPreview id="genui-22" />
+
+适合数值参数、模型配置、计算器和资源分配。
+
+## 23. 日期选择器
+
+<OpenUIPreview id="genui-23" />
+
+## 24. 联动配置面板
+
+前面的名称、模型、执行模式、权限与 Temperature 都是独立控件。下面将它们组合起来，形成真正的参数联动界面。
+
+<OpenUIPreview id="genui-24" />
+
+这个配置面板已经具备基本的双向数据绑定、参数管理、JSON 生成与复制能力。
+
+## 配置联动
+
+<OpenUIPreview id="compose-03-config" />
+
+看点：在第一张卡改名称，第三张卡的名称框和 JSON 预览同步；确认后再改任何字段，「已确认」都会自动清除；「恢复默认」一次复原全部字段。
+
+这张卡用到 [`@Json`](/docs/extensions/utilities/json) 和 [`ClearOnChange`](/docs/extensions/utilities/clear-on-change)，写法说明见[计算与模拟](/docs/blocks/simulators#写法要点)。

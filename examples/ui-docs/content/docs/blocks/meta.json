@@ -1,0 +1,13 @@
+{
+  "title": "区块",
+  "defaultOpen": true,
+  "pages": [
+    "index",
+    "cards",
+    "feedback",
+    "inputs",
+    "data",
+    "agent",
+    "simulators"
+  ]
+}

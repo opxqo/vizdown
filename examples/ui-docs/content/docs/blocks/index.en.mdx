@@ -1,0 +1,182 @@
+---
+title: "Overview"
+description: "Blocks are finished examples built from components: cards, feedback, forms, data display and agent flows, ready to copy and adapt."
+---
+
+## What blocks are
+
+Blocks are finished programs built from built-in components and [extensions](/en/docs/extensions), grouped by use case. They are not new components: each block is an OpenUI Lang program you can open in the Playground, copy and adapt. To learn how a component works, read its page; to get a card you can adapt right away, look here.
+
+This set of blocks was first replicated from ChatGPT's Rich Components showcase (T008); the original notes and full index follow.
+
+
+## ChatGPT Structured Cards & Interactive Components Showcase
+
+Rich Components · Generative UI · Agent Interaction Showcase
+
+The kind of content in your screenshot goes beyond plain Markdown, Mermaid or data charts: it is **Generative UI**.
+
+It builds cards, buttons, forms, pickers, task progress and result previews from what the user is trying to do, so an AI answer becomes an interface the user can work with rather than text to read.
+
+<OpenUIPreview id="genui-overview" />
+
+The sections below show the common forms of this kind of UI component, the same way the earlier SVG, Mermaid and chart showcases did. The controls have real interaction logic; agent run states and business data are clearly simulated.
+
+## How this project builds it
+
+The 40 components add **no new rendering runtime**. Each one is an OpenUI Lang program composed from the primitives that ship with `@openuidev/intelligent-ui-library`: `Card`, `Row`, `Box`, `Badge`, `Icon`, `Table`, `Input`, `Select`, `SegmentedControl`, `Slider`, `Checkbox`, `RadioGroup`, `DatePicker`, `Popover`, `Carousel`, `Svg` and more. State lives in `$variables`, values are computed with `@functions`, and buttons act through `@Set`, `@Reset`, `@OpenUrl` and `@ToAssistant`.
+
+OpenUI's actions have no "copy" or "download", so these blocks use two extensions: [`CopyButton`](/en/docs/extensions/utilities/copy-button) and [`DownloadButton`](/en/docs/extensions/utilities/download-button). Clearing a confirmation automatically uses [`ClearOnChange`](/en/docs/extensions/utilities/clear-on-change).
+
+Buttons that start a new conversation in the original (feature cards, the task plan, "Generate full report", follow-up actions) use `@ToAssistant`. On this docs site they only show the message that would be sent, at the bottom of the card.
+
+## 6. Complete index of structured UI components
+
+| No. | Component | Interaction |
+|---|---|---|
+| 01 | Information Card | Copy |
+| 02 | Detail Card | Display |
+| 03 | KPI Card | Display |
+| 04 | Favorite Card | Toggle |
+| 05 | Feature Card | Click |
+| 06 | Rich List | Display |
+| 07 | Carousel | Swipe |
+| 08 | Tabs | Switch content |
+| 09 | Status Indicator | Display |
+| 10 | Alert | Display |
+| 11 | Progress Bar | Live update |
+| 12 | Resource Monitor | Display |
+| 13 | Collapsible | Expand and collapse |
+| 14 | Popover | Click to read |
+| 15 | Input | Text entry |
+| 16 | Textarea | Text editing |
+| 17 | Select | Pick an option |
+| 18 | Segmented Control | Toggle |
+| 19 | Radio Group | Exclusive choice |
+| 20 | Checkbox | Multiple choice |
+| 21 | Checklist | Linked progress |
+| 22 | Slider | Adjust a value |
+| 23 | Date Picker | Pick a date |
+| 24 | Configuration Panel | Linked parameters |
+| 25 | Data Table | Search and sort |
+| 26 | Pagination | Change page |
+| 27 | Empty State | Next step |
+| 28 | Artifact Card | Download and copy |
+| 29 | Resource Card | Open a link |
+| 30 | Task Plan | Start a task |
+| 31 | Execution Timeline | Linked status |
+| 32 | Reasoning Summary | Display |
+| 33 | Tool Call | Expand details |
+| 34 | Tool Result | Copy output |
+| 35 | Error & Retry | Simulated retry |
+| 36 | Multi-Agent Collaboration | Status display |
+| 37 | Human-in-the-loop | Approval state |
+| 38 | Result Preview | Read and continue |
+| 39 | Feedback | Record a choice |
+| 40 | Follow-up Actions | Send a new request |
+
+In all, **40 structured UI components and combinations** are shown: basic controls, and agent-specific components built by combining several of them.
+
+## 7. How Generative UI is built
+
+### 7.1 Traditional UI and Generative UI
+
+<OpenUIPreview id="genui-compare" />
+
+| | Traditional UI | Generative UI |
+|---|---|---|
+| Layout | Defined up front | Composed on the fly |
+| Components | Chosen by developers | Chosen for the task |
+| Flow | Mostly fixed | Changes with context |
+| Data | APIs | Models, APIs and tools |
+| Organized by | Pages | Tasks and conversation |
+| Entry points | Fixed | Generated as needed |
+
+### 7.2 Recommended React component stack
+
+<OpenUIPreview id="genui-stack" />
+
+### 7.3 A suggested component registry for Generative UI
+
+Rather than letting an LLM write arbitrary React code for the main app to run, have the model produce a validated component description and let the front end pick registered components.
+
+<OpenUIPreview id="genui-registry" />
+
+For example, you could define component data types like these for your own project:
+
+```ts
+type RichComponent =
+  | {
+      type: "agent-card";
+      data: AgentMetadata;
+    }
+  | {
+      type: "metric-card";
+      data: MetricData;
+    }
+  | {
+      type: "tool-call";
+      data: ToolCallData;
+    }
+  | {
+      type: "task-progress";
+      data: ProgressData;
+    }
+  | {
+      type: "approval";
+      data: ApprovalRequest;
+    }
+  | {
+      type: "artifact";
+      data: ArtifactMetadata;
+    };
+```
+
+The front end then dispatches through a component registry:
+
+```ts
+const componentRegistry = {
+  "agent-card": AgentCard,
+  "metric-card": MetricCard,
+  "tool-call": ToolCallCard,
+  "task-progress": TaskProgress,
+  "approval": ApprovalCard,
+  "artifact": ArtifactCard,
+};
+```
+
+The model stays free to organize the information, while the app keeps control of styling, safety and behavior. The code mentioned here is a suggested architecture sketch, not a complete runnable project, and not how ChatGPT works internally.
+
+In this project that component description is OpenUI Lang: the model can only use the primitives and functions registered in the library.
+
+## 8. All the rendering capabilities in one picture
+
+After the earlier rounds, the whole front-end rendering stack of an AI agent splits into five modules.
+
+<OpenUIPreview id="genui-modules" />
+
+| Layer | Problem it solves | Recommended tech |
+|---|---|---|
+| Rich text | Streaming AI prose | Streamdown |
+| SVG drawing | Detailed architecture diagrams | React SVG + ELK.js |
+| Mermaid drawing | Automated flow and structure charts | Mermaid |
+| Data visualization | Statistics and interactive charts | ECharts |
+| Generative UI | Dynamic interfaces and task actions | React + shadcn/ui |
+| State streaming | Tool events and task progress | FastAPI + SSE |
+| Validation | Checking components and action arguments | Zod / JSON Schema |
+
+In this project: rich text uses Streamdown, SVG drawing is the Semantic Diagrams extension, Mermaid drawing is the Mermaid Diagrams extension, data visualization is the Interactive Charts extension, and Generative UI is this suite (OpenUI primitives).
+
+### Limits
+
+The inputs, choices, filtering, sorting, expanding, linked state, copying and new-request buttons shown here all really work, but they were not tested one by one in your browser.
+
+Native switches, modal dialogs, global toasts, drag-and-drop layout, complex editable data grids and state that persists across sessions were not tested. Agent runs, tool logs and approvals are simulated locally and are not real backend operations.
+
+On this docs site, buttons that start a new conversation only show a notice; in a real chat app the host handles `@ToAssistant`. Each component is a separate program, so the name and task that 15, 16 and 24 share in the original are independent here.
+
+---
+
+**Generative UI is the layer of an AI agent's rendering stack that turns the AI from a source of information into an interactive application.**
+
+Markdown covers **what the AI says**, data visualization covers **how it shows data**, and Generative UI covers **how the user can inspect, configure, act on and carry on with the task**.

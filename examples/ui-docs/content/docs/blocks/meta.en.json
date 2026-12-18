@@ -1,0 +1,13 @@
+{
+  "title": "Blocks",
+  "defaultOpen": true,
+  "pages": [
+    "index",
+    "cards",
+    "feedback",
+    "inputs",
+    "data",
+    "agent",
+    "simulators"
+  ]
+}

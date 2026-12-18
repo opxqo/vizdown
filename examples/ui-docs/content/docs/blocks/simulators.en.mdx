@@ -1,0 +1,27 @@
+---
+title: "Calculators & simulators"
+description: "Interactive calculator cards built from Plot, Meter and OpenUI's controls and $state: the same components cover a new domain with new data and formulas."
+---
+
+These blocks use a small set of general components: [`Plot`](/en/docs/extensions/data-visualization/plot), [`Meter`](/en/docs/extensions/data-visualization/meter), and OpenUI's own layout, sliders and `$state`. The model writes the formulas in one program; moving a control moves the meters, readings and curve together, with no new frontend component per topic.
+
+Both examples use exactly the same components with different data and formulas. They are formulas only and talk to no real service. A form written the same way is under [Forms & inputs](/en/docs/blocks/inputs#linked-configuration).
+
+## 01. Concurrency Simulator
+
+<OpenUIPreview id="compose-01-concurrency" />
+
+What to look for: drag the slider and both meters, the latency reading and the highlighted point on the curve move together. Past the 400 ms threshold the badge switches to "Abnormal load".
+
+## 02. Discount Calculator
+
+<OpenUIPreview id="compose-02-discount" />
+
+What to look for: the components are exactly those of 01; only the data and formulas changed. Past a 20% discount the margin turns negative: the meter stops at 0 while the reading still shows the real negative value.
+
+## Writing notes
+
+- **Frame, then data, then views.** A program starts with `root`, the card frame and any heading that needs no data, so something is on screen at once; then `$state` and derived values; then the blocks that display them. While it streams, nothing displays a formula until the formula is complete, so the screen shows placeholders, never half-computed readings.
+- **Errors stay local.** When `Meter` or `Plot` gets an invalid spec, it shows a short error in its own place; when the data is simply empty, it says "No data". Everything else in the card renders as usual.
+- **The model supplies meaning only.** Colors, axis ticks and sizes are up to the frontend. `tone` and `role` express meanings such as "warning" or "highlight"; the schemas accept no color, pixel or CSS fields.
+- **Pie, donut and bar charts** still use OpenUI's own `Chart`; `Plot` covers lines, areas, points and threshold rules.

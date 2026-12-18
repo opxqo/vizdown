@@ -1,0 +1,72 @@
+---
+title: "Agent flows"
+description: "Task plans, execution timelines, work summaries, tool calls and results, error recovery, multi-agent status, human approval, result previews, feedback and follow-ups (30–40)."
+---
+
+This is the most interesting part of the set. Admin dashboards have cards and forms too, but an agent app also has to tie task planning, tool calls and execution feedback to what the user does.
+
+## 30. Task Plan
+
+<OpenUIPreview id="genui-30" />
+
+Shows the user what the agent plans to do before a complex task starts.
+
+## 31. Execution Timeline
+
+<OpenUIPreview id="genui-31" />
+
+Click "Run next step" and the timeline, status icons and progress bar move together. It is a working state simulation; nothing runs in the background.
+
+## 32. Reasoning Summary
+
+<OpenUIPreview id="genui-32" />
+
+This is a task analysis meant for the user, not the model's private chain of thought.
+
+## 33. Tool Call
+
+<OpenUIPreview id="genui-33" />
+
+For MCP tools, function calling, API requests and other agent tool calls.
+
+## 34. Tool Result
+
+<OpenUIPreview id="genui-34" />
+
+A tool result can show more than text: run metrics, stdout, stderr, files and structured data.
+
+## 35. Error & Retry
+
+<OpenUIPreview id="genui-35" />
+
+Essential in production agents: say what failed and offer a way to recover.
+
+## 36. Multi-Agent Collaboration
+
+<OpenUIPreview id="genui-36" />
+
+Combines an SVG diagram, status cards and progress bars into a multi-agent monitor. The data is static.
+
+## 37. Human-in-the-loop
+
+<OpenUIPreview id="genui-37" />
+
+The common human-in-the-loop pattern. In a real app, approvals for deploying code, sending email or changing a database must be checked on the backend, not trusted from a button state.
+
+## 38. Result Preview
+
+<OpenUIPreview id="genui-38" />
+
+For quick previews of documents, code projects, research reports and analysis results.
+
+## 39. Feedback
+
+<OpenUIPreview id="genui-39" />
+
+A real product can tie feedback to the task ID, model version and tool results for quality review.
+
+## 40. Follow-up Actions
+
+<OpenUIPreview id="genui-40" />
+
+A very practical kind of Generative UI: next steps generated from the current answer. Each card sends a new request.
