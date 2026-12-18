@@ -1,3 +1,4 @@
+import { getVizdownExtension, type VizdownExtensionName } from "./extensions/catalog.js";
 import { VIZDOWN_PRIMITIVES } from "./schemas.js";
 
 export interface VizdownPromptOptions {
@@ -5,6 +6,8 @@ export interface VizdownPromptOptions {
   includeInteractive?: boolean;
   /** Output language hint for examples/editorial guidance. Default: "auto" */
   language?: "auto" | "zh" | "en";
+  /** Optional list of non-deprecated Vizdown extension names to append. Default: [] */
+  extensions?: VizdownExtensionName[];
 }
 
 /**
@@ -13,6 +16,21 @@ export interface VizdownPromptOptions {
  */
 export function buildVizdownSystemPrompt(options: VizdownPromptOptions = {}): string {
   const includeInteractive = options.includeInteractive ?? true;
+  const requestedExtensions = options.extensions ?? [];
+
+  const extensionSection =
+    requestedExtensions.length > 0
+      ? `\n## Vizdown extension components\n\n${requestedExtensions
+          .map((name) => {
+            const entry = getVizdownExtension(name);
+            if (!entry || entry.status === "deprecated") {
+              throw new Error(`Unknown or deprecated Vizdown extension: "${String(name)}"`);
+            }
+            const statusSuffix = entry.status === "experimental" ? " (experimental)" : ` (${entry.status})`;
+            return `- \`${entry.signature}\`${statusSuffix}\n  ${entry.description} Best for: ${entry.whenToUse}`;
+          })
+          .join("\n")}\n`
+      : "";
 
   const primitiveLines = VIZDOWN_PRIMITIVES.map(
     (p) => `- \`${p.signature}\`\n  ${p.description} Best for: ${p.whenToUse}`,
@@ -44,7 +62,7 @@ You write clear, magazine-grade prose in standard **Markdown**, punctuated selec
 ## Vizdown Editorial Primitives (use inside \`\`\`viz blocks)
 
 ${primitiveLines}
-${interactiveSection}
+${interactiveSection}${extensionSection}
 ## Worked Examples
 
 ### Example 1 — Causal chain inside prose

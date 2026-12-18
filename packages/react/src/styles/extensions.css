@@ -1,0 +1,412 @@
+/* Vizdown extension styles — bundled separately from @vizdown/react/styles.css */
+
+/* Shared streaming skeleton (moved from ui-docs app.css in T012) */
+.vz-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-fd-secondary, #f0f0f0) 0%,
+    var(--color-fd-accent, #e4e4e4) 50%,
+    var(--color-fd-secondary, #f0f0f0) 100%
+  );
+  background-size: 200% 100%;
+  animation: vz-shimmer 1.2s ease-in-out infinite;
+}
+[data-openui-theme='light'] .vz-skeleton,
+[data-vizdown-theme='light'] .vz-skeleton,
+html:not(.dark) [data-openui-theme='auto'] .vz-skeleton {
+  background-image: linear-gradient(90deg, #f0f0f0 0%, #e4e4e4 50%, #f0f0f0 100%);
+}
+[data-openui-theme='dark'] .vz-skeleton,
+[data-vizdown-theme='dark'] .vz-skeleton,
+.dark [data-openui-theme='auto'] .vz-skeleton {
+  background-image: linear-gradient(90deg, #262626 0%, #333333 50%, #262626 100%);
+}
+
+@keyframes vz-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vz-skeleton {
+    animation: none;
+  }
+}
+
+/* Tailwind-free layout helpers replacing utility classes inside package components */
+.vizdown-mermaid-canvas {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+}
+.vizdown-mermaid-canvas svg {
+  height: auto;
+  max-width: 100%;
+}
+.vizdown-scene-svg {
+  display: block;
+  height: auto;
+  width: 100%;
+  user-select: none;
+}
+
+/* Diagram-scoped Mermaid styling overrides.
+ * Mermaid prefixes every rule in `themeCSS` with `#<svg-id> `, which makes selectors
+ * starting with `svg.flowchart` or `svg[aria-roledescription="gantt"]` never match.
+ * Scoping from `.vizdown-mermaid-canvas` matches each SVG type with 100% precision
+ * and zero cross-diagram leakage.
+ */
+
+/* ============================================================================
+ * ChatGPT Native — Dark Surface
+ * ============================================================================ */
+
+/* Flowchart ONLY: ChatGPT native rounded deep-blue pills, sky-blue text, dashed diamonds */
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.flowchart .node rect,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.flowchart .node circle,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.flowchart .node ellipse,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.flowchart .node path {
+  fill: rgb(0, 40, 77) !important;
+  stroke: rgba(255, 255, 255, 0.14) !important;
+  stroke-width: 1px !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.flowchart .node rect {
+  rx: 14px;
+  ry: 14px;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.flowchart .node text,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.flowchart .node .nodeLabel,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.flowchart .node .label,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.flowchart .node span,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.flowchart .node p {
+  fill: rgb(153, 206, 255) !important;
+  color: rgb(153, 206, 255) !important;
+  font-weight: 600 !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.flowchart .node polygon {
+  fill: rgb(0, 14, 26) !important;
+  stroke: rgb(26, 62, 95) !important;
+  stroke-dasharray: 2, 2 !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.flowchart .edgeLabel .label rect,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.flowchart .edgeLabel rect {
+  opacity: 1 !important;
+  rx: 12px;
+  ry: 12px;
+  fill: rgb(0, 14, 26) !important;
+  stroke: rgb(26, 62, 95) !important;
+  stroke-width: 1px !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.flowchart .edgeLabel .labelBkg,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.flowchart .edgeLabel span,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.flowchart .edgeLabel p,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.flowchart .edgeLabels text {
+  color: rgb(153, 206, 255) !important;
+  fill: rgb(153, 206, 255) !important;
+  background-color: transparent !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.flowchart .edgePaths .flowchart-link {
+  stroke: rgb(175, 175, 175) !important;
+  stroke-width: 1.15px !important;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.flowchart .cluster rect {
+  fill: rgba(255, 255, 255, 0.035) !important;
+  stroke: rgba(255, 255, 255, 0.16) !important;
+  rx: 12px;
+  ry: 12px;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.flowchart .cluster-label span,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.flowchart .cluster-label p,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.flowchart .cluster-label text {
+  color: rgb(237, 237, 237) !important;
+  fill: rgb(237, 237, 237) !important;
+  font-weight: 600 !important;
+}
+
+/* State / Class / ER / Requirement dark-mode edge labels & markers */
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.statediagram .edgeLabel rect,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.classDiagram .edgeLabel rect,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.erDiagram .edgeLabel rect,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.requirementDiagram .edgeLabel rect {
+  fill: #141414 !important;
+  opacity: 0.94 !important;
+  stroke: none !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.statediagram .edgeLabel .labelBkg,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.classDiagram .edgeLabel .labelBkg,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.erDiagram .edgeLabel .labelBkg,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.requirementDiagram .edgeLabel .labelBkg {
+  background-color: rgba(20, 20, 20, 0.92) !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.statediagram circle.state-start,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.statediagram .state-start {
+  fill: rgb(175, 175, 175) !important;
+  stroke: rgb(175, 175, 175) !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg.statediagram .state-end {
+  stroke: rgb(175, 175, 175) !important;
+}
+
+/* Gantt ONLY (strictly scoped so it never touches Treemap sections!) */
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='gantt'] .section0 {
+  fill: rgb(48, 48, 48) !important;
+  opacity: 0.28 !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='gantt'] .section2 {
+  fill: rgb(19, 33, 54) !important;
+  opacity: 0.42 !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='gantt'] .section1,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='gantt'] .section3 {
+  fill: rgba(255, 255, 255, 0.05) !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='gantt'] .grid .tick text {
+  fill: #d4d4d8 !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='gantt'] .grid .tick line {
+  stroke: rgba(255, 255, 255, 0.14) !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='gantt'] .titleText,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='gantt'] .sectionTitle {
+  fill: #ededed !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='gantt'] .task {
+  fill: #1f4e94 !important;
+  stroke: #3b82f6 !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='gantt'] .done0,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='gantt'] .done1,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='gantt'] .done2,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='gantt'] .done3 {
+  fill: #27272a !important;
+  stroke: #52525b !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='gantt'] .active0,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='gantt'] .active1,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='gantt'] .active2,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='gantt'] .active3 {
+  fill: #3a843f !important;
+  stroke: #4ade80 !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='gantt'] .taskText,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='gantt'] .taskTextOutsideRight,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='gantt'] .taskTextOutsideLeft {
+  fill: #ededed !important;
+}
+
+/* ============================================================================
+ * ChatGPT Native — Light Surface
+ * ============================================================================ */
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='light'] svg.flowchart .node rect {
+  rx: 14px;
+  ry: 14px;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='light'] svg.flowchart .node text,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='light'] svg.flowchart .node .nodeLabel,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='light'] svg.flowchart .node span {
+  font-weight: 600 !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='light'] svg.flowchart .node polygon {
+  stroke-dasharray: 2, 2 !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='light'] svg.flowchart .edgeLabel .label rect,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='light'] svg.flowchart .edgeLabel rect {
+  opacity: 1 !important;
+  rx: 12px;
+  ry: 12px;
+  fill: #f8fafc !important;
+  stroke: #cbd5e1 !important;
+  stroke-width: 1px !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='light'] svg.flowchart .edgeLabel .labelBkg,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='light'] svg.flowchart .edgeLabel span,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='light'] svg.flowchart .edgeLabel p {
+  background-color: transparent !important;
+  font-weight: 600 !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='light'] svg.flowchart .cluster rect {
+  rx: 12px;
+  ry: 12px;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='light'] svg[aria-roledescription='gantt'] .task {
+  fill: #2563eb !important;
+  stroke: #1d4ed8 !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='light'] svg[aria-roledescription='gantt'] .done0,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='light'] svg[aria-roledescription='gantt'] .done1,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='light'] svg[aria-roledescription='gantt'] .done2,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='light'] svg[aria-roledescription='gantt'] .done3 {
+  fill: #cbd5e1 !important;
+  stroke: #94a3b8 !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='light'] svg[aria-roledescription='gantt'] .doneText0,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='light'] svg[aria-roledescription='gantt'] .doneText1,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='light'] svg[aria-roledescription='gantt'] .doneText2,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='light'] svg[aria-roledescription='gantt'] .doneText3 {
+  fill: #1e293b !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='light'] svg[aria-roledescription='gantt'] .active0,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='light'] svg[aria-roledescription='gantt'] .active1,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='light'] svg[aria-roledescription='gantt'] .active2,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='light'] svg[aria-roledescription='gantt'] .active3 {
+  fill: #16a34a !important;
+  stroke: #15803d !important;
+}
+
+/* ============================================================================
+ * Tech Minimal Theme
+ * ============================================================================ */
+
+.vizdown-mermaid-canvas[data-mermaid-theme='tech'] svg.flowchart .node rect {
+  rx: 10px;
+  ry: 10px;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='tech'] svg.flowchart .node text,
+.vizdown-mermaid-canvas[data-mermaid-theme='tech'] svg.flowchart .node .nodeLabel {
+  font-weight: 600 !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='tech'] svg.flowchart .edgeLabel rect {
+  rx: 8px;
+  ry: 8px;
+  fill: #0f172a !important;
+  stroke: #334155 !important;
+  opacity: 1 !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='tech'] svg.flowchart .cluster rect {
+  rx: 12px;
+  ry: 12px;
+  stroke-dasharray: 4 3;
+}
+
+/* C4 components and dynamics use Mermaid's inline fixed node colors. Darken
+ * their shapes behind the fixed white labels. The three older C4 types keep theirs. */
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'][data-mermaid-c4-detail] svg[aria-roledescription='c4'] rect.label-container,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='light'][data-mermaid-c4-detail] svg[aria-roledescription='c4'] rect.label-container {
+  filter: brightness(0.55) saturate(1.15);
+}
+
+/* Only single-series line charts need the lighter trace on the dark surface. */
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='xychart'] .plot:not(:has([class^='bar-plot'])) .line-plot-0 > path {
+  stroke: #66acff !important;
+  stroke-width: 3px !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='venn'] .venn-title,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='light'] svg[aria-roledescription='venn'] .venn-title {
+  font-size: 26px !important;
+  transform: translateY(4px);
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='venn'] .label,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='light'] svg[aria-roledescription='venn'] .label {
+  font-size: 18px !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='venn'] .label {
+  fill: #ededed !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='venn'] .venn-set-0 { --venn-set-color: #6dadf4; }
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='venn'] .venn-set-1 { --venn-set-color: #ae9ceb; }
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='venn'] .venn-set-2 { --venn-set-color: #7dc8ac; }
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='venn'] .venn-circle > path {
+  fill: var(--venn-set-color, #98a2b3) !important;
+  fill-opacity: 0.13 !important;
+  stroke: var(--venn-set-color, #98a2b3) !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='treeView'] .treeView-node-label {
+  fill: #ededed !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='treeView'] .treeView-node-line {
+  stroke: #9ca3af !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='wardley'] .wardley-node-label {
+  fill: #ededed !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='wardley'] .wardley-stages line {
+  stroke: #838b98 !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='cynefin'] .cynefinDomain {
+  opacity: 0.23;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='cynefin'] .cynefinConfusion {
+  fill: #363344 !important;
+  fill-opacity: 1;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='light'] svg[aria-roledescription='cynefin'] .cynefinConfusion {
+  fill: #f2eff8 !important;
+  fill-opacity: 1;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='cynefin'] .cynefinItemText {
+  fill: #0f172a !important;
+  font-weight: 600;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='eventmodeling'] .em-swimlane > rect {
+  fill: #25282e !important;
+  stroke: #474c57 !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='eventmodeling'] .em-box foreignObject {
+  color: #0f172a !important;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='eventmodeling'] .em-box span,
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='light'] svg[aria-roledescription='eventmodeling'] .em-box span {
+  font-size: 19px;
+}
+
+.vizdown-mermaid-canvas[data-mermaid-theme='chatgpt'][data-mermaid-surface='dark'] svg[aria-roledescription='railroadEbnf'] .railroad-terminal > rect {
+  fill: #293a51 !important;
+  stroke: #7096bf !important;
+}

@@ -29,7 +29,17 @@
 
 - **做**：
   - 编辑风格信息图原语的 Schema、解析和 React 组件，现有 9 个：`KpiGrid`、`TrendCard`、`CausalFlow`、`TimelineCard`、`BreakdownCard`、`ArchDiagram`、`CompareCard`、`SourcePill`、`MediaPair`。
-  - 亮暗两套设计 token。
+  - 拓展组件（2026-12-18，T012 迁入三个包）：
+    - 组件：图表 `InteractiveChart`（ECharts）、`Plot`、`Meter`；图示 `SemanticDiagram`、`MermaidDiagram`；工具类 `CopyButton`、`DownloadButton`、`ClearOnChange`。
+    - 函数：`@Json`。
+    - 协议和校验放在 `@vizdown/spec`，渲染放在子路径 `@vizdown/react/extensions`。主入口不引入它们，也不引入 `echarts`、`mermaid`；这两个是可选的 peer 依赖，用到时才动态加载。
+    - 宿主用 `createVizdownLibrary({ components, functions })` 按需注册，样式从 `@vizdown/react/extensions.css` 引入。
+    - 系统提示词默认不含拓展组件，宿主通过 `extensions` 选项按名开启。默认开启要等 M4 盲测。
+    - 弃用的 `ArchitectureDiagram` 不进包，只在文档站 `examples/ui-docs` 里注册，用来兼容旧示例。
+  - 流式渲染的统一行为（T012 起由 `VizdownStream` 承担）：
+    - 正在流式输出的最后一个 viz 块，先经过 `stableStreamPrefix` 截掉还没写完的尾句。
+    - 渲染结果还看不到内容时，显示「正在构建」占位，不出现空块（D5）。
+  - 亮暗两套设计 token。拓展组件按最近的 `[data-openui-theme]` → `[data-vizdown-theme]` → `html.dark` 判定亮暗；界面语言由 `VizdownLocaleProvider` 提供，`VizdownStream` 的 `locale` 参数默认 `'en'`。
   - 接入聊天外壳（assistant-ui 等）的适配层。
   - 一份能直接装进 Agent 的编辑风格 Skill，以及多模型流式盲测。
 - **不做**：
@@ -64,7 +74,18 @@
 
 ## 5. 数据模型
 
-各原语的 props Schema 以 `packages/spec/src/schemas.ts` 为准，元数据列表是 `VIZDOWN_PRIMITIVES`。
+- **编辑原语**：props Schema 以 `packages/spec/src/schemas.ts` 为准，元数据列表是 `VIZDOWN_PRIMITIVES`。
+- **拓展组件**（T012）：
+  - Schema 和校验函数在 `packages/spec/src/extensions/` 下，每个组件一个子目录。
+  - 目录元数据在 `packages/spec/src/extensions/catalog.ts`，导出 `VIZDOWN_EXTENSIONS`。每条包含：
+    - 协议字段：`name`、`kind`（组件或函数）、`category`、`status`、`since`、`engine`。
+    - 文字字段：`summary`、`signature`、`description`、`whenToUse`。
+  - 组件的 `description` 只从这份目录里读。
+  - 文档站专有的字段（文档路径、示例 ID）留在 `examples/ui-docs/app/extensions/catalog.ts`，按名字和目录合并。
+  - 四态判定（`displayState`、`displayPlan`）、数值范围检查、流尾截断 `stableStreamPrefix`（`stream-tail.ts`）同属 `@vizdown/spec`，都是纯函数，不依赖 React 和 DOM。
+- **提示词**：`buildVizdownSystemPrompt({ extensions })` 在 `prompt.ts` 里生成，`@vizdown/skills` 原样透传。
+  - 默认输出就是 `__fixtures__/prompt-default.txt` 快照，逐字节一致。
+  - `VizdownExtensionName` 类型不包含弃用组件；传入未知名字时运行时报错。
 
 ## 6. 里程碑
 

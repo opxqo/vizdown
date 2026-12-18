@@ -106,3 +106,7 @@ root = Card([Title("复利测算器", "md"), Slider($rate, 1, 15, 0.5, "年化�
 $rate = 6
 $years = 15
 ```
+
+## 5. Opt-In Extension Components
+
+Extension components from `@vizdown/react/extensions` are **disabled by default** in the editorial prompt until multi-model blind evaluation (M4) is complete. Hosts can opt in selectively by passing `extensions` to `getVizdownEditorialPrompt({ extensions: [...] })` (or `buildVizdownSystemPrompt({ extensions: [...] })`). Signatures and descriptions are generated directly from `@vizdown/spec` (`VIZDOWN_EXTENSIONS`).

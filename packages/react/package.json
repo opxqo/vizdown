@@ -8,12 +8,19 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
+      "source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./styles.css": "./src/styles/vizdown.css"
+    "./extensions": {
+      "source": "./src/extensions/index.ts",
+      "types": "./dist/extensions/index.d.ts",
+      "default": "./dist/extensions/index.js"
+    },
+    "./styles.css": "./src/styles/vizdown.css",
+    "./extensions.css": "./src/styles/extensions.css"
   },
-  "files": ["dist", "src/styles"],
+  "files": ["dist", "!dist/**/*.test.*", "src/styles"],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
@@ -29,7 +36,21 @@
     "zod": "^4.0.0"
   },
   "peerDependencies": {
+    "echarts": "^6.1.0",
+    "mermaid": "^12.4.1",
     "react": "^18.3.1 || ^19.0.0",
     "react-dom": "^18.3.1 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "echarts": {
+      "optional": true
+    },
+    "mermaid": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "echarts": "^6.1.0",
+    "mermaid": "^12.4.1"
   }
 }

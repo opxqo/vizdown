@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "pnpm --filter @vizdown/studio dev",
-    "build": "pnpm --filter @vizdown/spec build && pnpm --filter @vizdown/react build && pnpm --filter @vizdown/skills build && pnpm --filter @vizdown/studio build",
+    "build": "pnpm --filter @vizdown/spec build && pnpm --filter @vizdown/react build && pnpm --filter @vizdown/skills build && pnpm --filter @vizdown/studio build && pnpm --filter @vizdown/ui-docs build",
     "test": "vitest run",
     "typecheck": "pnpm -r typecheck"
   },
