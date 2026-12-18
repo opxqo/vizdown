@@ -1,24 +1,32 @@
-import { library as intelligentUiLibrary } from '@openuidev/intelligent-ui-library';
 import type { Library } from '@openuidev/react-lang';
-import { ArchitectureDiagram } from './architecture-diagram';
-import { SemanticDiagram } from './diagram/semantic-diagram';
-import { MermaidDiagram } from './mermaid/mermaid-diagram';
-import { InteractiveChart } from './charts/interactive-chart';
+import { createVizdownLibrary } from '@vizdown/react';
+import {
+  VIZDOWN_EXTENSION_COMPONENT_MAP,
+  VIZDOWN_EXTENSION_FUNCTION_MAP,
+  vizdownExtensionComponents,
+  vizdownExtensionFunctions,
+} from '@vizdown/react/extensions';
+import { ArchitectureDiagram } from './diagrams/architecture-diagram/architecture-diagram';
 
-export const extensionComponents = [
+/** Implementations by catalog name. The package provides all published extensions; ArchitectureDiagram stays docs-only. */
+export const EXTENSION_COMPONENTS = {
+  ...VIZDOWN_EXTENSION_COMPONENT_MAP,
   ArchitectureDiagram,
-  SemanticDiagram,
-  MermaidDiagram,
-  InteractiveChart,
-] as const;
+} as const;
+
+export const EXTENSION_FUNCTIONS = {
+  ...VIZDOWN_EXTENSION_FUNCTION_MAP,
+} as const;
+
+export const extensionComponents = [...vizdownExtensionComponents, ArchitectureDiagram];
+export const extensionFunctions = [...vizdownExtensionFunctions];
 
 /**
  * Extended component library for the docs showcase & Playground.
- * Leaves `@openuidev/intelligent-ui-library` untouched and registers Vizdown
- * extension primitives via the official `library.extend()` API.
+ * Assembles the published `@vizdown/react/extensions` primitives plus the
+ * deprecated docs-only `ArchitectureDiagram`.
  */
-export const docsLibrary: Library = intelligentUiLibrary.extend({
-  components: {
-    add: [...extensionComponents],
-  },
+export const docsLibrary: Library = createVizdownLibrary({
+  components: extensionComponents,
+  functions: extensionFunctions,
 });

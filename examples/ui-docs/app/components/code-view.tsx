@@ -20,14 +20,14 @@ const theme = EditorView.theme({
 const extensions = [openuiLang, theme, EditorView.lineWrapping, EditorState.readOnly.of(true)];
 
 /** Read-only OpenUI Lang viewer with the same highlighting as the playground editor. */
-export default function CodeView({ code, dark }: { code: string; dark: boolean }) {
+export default function CodeView({ code, dark, maxHeight = '420px' }: { code: string; dark: boolean; maxHeight?: string }) {
   return (
     <CodeMirror
       value={code}
       editable={false}
       extensions={extensions}
       theme={dark ? 'dark' : 'light'}
-      maxHeight="420px"
+      maxHeight={maxHeight}
       basicSetup={{
         lineNumbers: true,
         foldGutter: false,

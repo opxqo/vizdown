@@ -1,12 +1,30 @@
 // Adapted from thesysdev/openui (docs/app/debug/components/EditorPane.tsx)
 // MIT License — Copyright (c) Thesys Inc.
 
-import { EditorView } from '@codemirror/view';
+import { Prec } from '@codemirror/state';
+import { EditorView, keymap } from '@codemirror/view';
 import CodeMirror from '@uiw/react-codemirror';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { componentHoverTooltip, type ComponentDefs } from '@/lib/editor/hover';
 import { openuiLang } from '@/lib/editor/openui-lang';
 import { useT } from '@/lib/messages';
+
+/** How many monospace columns fit on one line of the editor, for the formatter. */
+export function editorColumns(root: HTMLElement | null): number | undefined {
+  const dom = root?.querySelector<HTMLElement>('.cm-editor');
+  const view = dom ? EditorView.findFromDOM(dom) : null;
+  if (!view || view.defaultCharacterWidth <= 0) return undefined;
+  const style = getComputedStyle(view.contentDOM);
+  const firstLine = view.contentDOM.querySelector<HTMLElement>('.cm-line');
+  const lineStyle = firstLine ? getComputedStyle(firstLine) : null;
+  const usable =
+    view.contentDOM.clientWidth -
+    parseFloat(style.paddingLeft) -
+    parseFloat(style.paddingRight) -
+    (lineStyle ? parseFloat(lineStyle.paddingLeft) + parseFloat(lineStyle.paddingRight) : 0);
+  const cols = Math.floor(usable / view.defaultCharacterWidth) - 1;
+  return Math.max(40, Math.min(120, cols));
+}
 
 const editorTheme = EditorView.theme({
   '&': {
@@ -39,16 +57,21 @@ export function EditorPane({
   readOnly,
   dark,
   componentDefs,
+  onFormat,
 }: {
   code: string;
   onChange: (code: string) => void;
   readOnly: boolean;
   dark: boolean;
   componentDefs: ComponentDefs | null;
+  /** Shift+Alt+F (VS Code's format shortcut). */
+  onFormat?: () => void;
 }) {
   const t = useT().playground;
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
+  const formatRef = useRef(onFormat);
+  formatRef.current = onFormat;
 
   const extensions = useMemo(
     () => [
@@ -56,6 +79,18 @@ export function EditorPane({
       editorTheme,
       EditorView.lineWrapping,
       componentHoverTooltip(() => componentDefs),
+      Prec.high(
+        keymap.of([
+          {
+            key: 'Shift-Alt-f',
+            run: () => {
+              if (!formatRef.current) return false;
+              formatRef.current();
+              return true;
+            },
+          },
+        ]),
+      ),
     ],
     [componentDefs],
   );

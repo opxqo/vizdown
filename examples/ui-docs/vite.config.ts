@@ -7,5 +7,6 @@ export default defineConfig({
   plugins: [fumadocsMdx(), tailwindcss(), reactRouter()],
   resolve: {
     tsconfigPaths: true,
+    conditions: ['source', 'module', 'browser', 'import', 'default'],
   },
 });

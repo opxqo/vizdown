@@ -1,6 +1,8 @@
 import type { Locale } from '@/lib/i18n';
 import { MERMAID_ZH_TITLES } from './mermaid-programs';
 import { CHART_ZH_TITLES } from './chart-programs';
+import { GENUI_ZH_TITLES } from './genui-programs';
+import { COMPOSE_ZH_TITLES } from './compose-programs';
 import { OPENUI_PROGRAMS } from './openui-programs';
 
 /**
@@ -124,6 +126,8 @@ const ZH: Record<string, { title: string; note: string }> = {
   'diag-30-sankey': { title: '30. 桑基图', note: '调用占比与流量分布。' },
   ...MERMAID_ZH_TITLES,
   ...CHART_ZH_TITLES,
+  ...GENUI_ZH_TITLES,
+  ...COMPOSE_ZH_TITLES,
 };
 
 export function programTitle(id: string, locale: Locale): { title: string; note: string } {

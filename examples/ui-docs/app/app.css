@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
+@import '@vizdown/react/extensions.css';
+@import './styles/docs-shell.css';
 
 html {
   scrollbar-gutter: stable;
@@ -177,24 +179,6 @@ html > body[data-scroll-locked] {
 .vz-device {
   transition: max-width 320ms var(--vz-ease);
 }
-.vz-device-framed {
-  border: 1px solid var(--color-fd-border);
-  border-radius: 20px;
-  padding: 16px;
-  box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.18);
-}
-
-/* Editor loading skeleton */
-.vz-skeleton {
-  background: linear-gradient(
-    90deg,
-    var(--color-fd-secondary) 0%,
-    var(--color-fd-accent) 50%,
-    var(--color-fd-secondary) 100%
-  );
-  background-size: 200% 100%;
-  animation: vz-shimmer 1.2s ease-in-out infinite;
-}
 
 @keyframes vz-fade-in {
   from {
@@ -284,8 +268,7 @@ html > body[data-scroll-locked] {
     animation: none !important;
   }
   .vz-fade-in,
-  .vz-enter,
-  .vz-skeleton {
+  .vz-enter {
     animation: none;
   }
   .vz-segmented-pill,
@@ -295,4 +278,258 @@ html > body[data-scroll-locked] {
   .vz-stage {
     transition: none;
   }
+}
+
+/* ───────────── Generative UI showcase (T008): ChatGPT DIL tokens ─────────────
+ * The genui-* presets replicate ChatGPT's "Rich Components" reply. Colors come
+ * from OpenUI's own --openui-intelligent-* theme tokens, set to the values the
+ * original's DIL container uses (light / dark), and only inside these previews. */
+[data-openui-skin='chatgpt'] {
+  --openui-intelligent-ink: #0d0d0d;
+  --openui-intelligent-muted: #5d5d5d;
+  --openui-intelligent-faint: #8f8f8f;
+  --openui-intelligent-canvas: #ffffff;
+  --openui-intelligent-surface: #f3f3f3;
+  --openui-intelligent-border: rgba(0, 0, 0, 0.1);
+  --openui-intelligent-border-strong: rgba(0, 0, 0, 0.15);
+  --openui-intelligent-success: #00692a;
+  --openui-intelligent-warning: #923b0f;
+  --openui-intelligent-danger: #fa423e;
+  --openui-intelligent-info: #0169cc;
+  --openui-intelligent-badge-success: #00692a;
+  --openui-intelligent-badge-success-soft: rgba(0, 105, 42, 0.1);
+  --openui-intelligent-badge-warning: #923b0f;
+  --openui-intelligent-badge-warning-soft: rgba(146, 59, 15, 0.1);
+  --openui-intelligent-badge-danger: #fa423e;
+  --openui-intelligent-badge-danger-soft: rgba(250, 66, 62, 0.1);
+  --openui-intelligent-radius-xl: 16px;
+}
+/* Dark values as a separate rule: the production CSS minifier lowers light-dark()
+ * to variables that only resolve under a color-scheme declaration. */
+[data-openui-skin='chatgpt'][data-openui-theme='dark'],
+[data-openui-theme='dark'] [data-openui-skin='chatgpt'] {
+  --openui-intelligent-ink: #ededed;
+  --openui-intelligent-muted: #cdcdcd;
+  --openui-intelligent-faint: #afafaf;
+  --openui-intelligent-canvas: #212121;
+  --openui-intelligent-surface: #0e0e0e;
+  --openui-intelligent-border: rgba(255, 255, 255, 0.15);
+  --openui-intelligent-border-strong: rgba(255, 255, 255, 0.2);
+  --openui-intelligent-success: #04b84c;
+  --openui-intelligent-warning: #e25507;
+  --openui-intelligent-danger: #ff6764;
+  --openui-intelligent-info: #339cff;
+  --openui-intelligent-badge-success: #04b84c;
+  --openui-intelligent-badge-success-soft: rgba(4, 184, 76, 0.15);
+  --openui-intelligent-badge-warning: #e25507;
+  --openui-intelligent-badge-warning-soft: rgba(226, 85, 7, 0.15);
+  --openui-intelligent-badge-danger: #ff6764;
+  --openui-intelligent-badge-danger-soft: rgba(255, 103, 100, 0.15);
+}
+/* The original sets type in the system UI font at 400 / 500 / 600; OpenUI's
+ * 440 / 560 / 640 are tuned for Inter and read heavier in that font. */
+[data-openui-skin='chatgpt'] {
+  --openui-intelligent-font: ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, 'Apple Color Emoji', Arial,
+    sans-serif;
+  font-family: var(--openui-intelligent-font);
+}
+[data-openui-skin='chatgpt'] :is(.openui-intelligent-text, .openui-intelligent-caption, .openui-intelligent-markdown, .openui-intelligent-list) {
+  --_openui-intelligent-strong-weight: 600;
+}
+[data-openui-skin='chatgpt'] .openui-intelligent-title,
+[data-openui-skin='chatgpt'] .openui-intelligent-text--weight-semibold {
+  font-weight: 600;
+}
+[data-openui-skin='chatgpt'] .openui-intelligent-text--weight-medium,
+[data-openui-skin='chatgpt'] .openui-intelligent-badge,
+[data-openui-skin='chatgpt'] button {
+  font-weight: 500;
+}
+[data-openui-skin='chatgpt'] .openui-intelligent-text--weight-normal {
+  font-weight: 400;
+}
+[data-openui-skin='chatgpt'] :not(code, pre, code *, pre *, kbd, samp) {
+  font-family: var(--openui-intelligent-font);
+}
+/* DIL dividers sit in an 8px band with a 16px lead; badges are 12px on a 20px pill;
+ * buttons and segments use 14px labels at every size. */
+[data-openui-skin='chatgpt'] .openui-separator {
+  margin-block: 8px;
+}
+[data-openui-skin='chatgpt'] .openui-tag {
+  font-size: 12px;
+  font-weight: 500;
+}
+[data-openui-skin='chatgpt'] button {
+  font-size: 14px;
+}
+/* DIL line heights and display sizes: sm 14/20, xs 12/16, title lg 20/28,
+ * xl 24/32; small buttons are 28px tall and the slider track box is 24px. */
+[data-openui-skin='chatgpt'] .openui-intelligent-text--size-sm {
+  line-height: 20px;
+}
+[data-openui-skin='chatgpt'] .openui-intelligent-text--size-xs {
+  line-height: 16px;
+}
+[data-openui-skin='chatgpt'] .openui-intelligent-title--size-lg {
+  font-size: 20px;
+  line-height: 28px;
+}
+[data-openui-skin='chatgpt'] .openui-intelligent-title--size-xl {
+  font-size: 24px;
+  line-height: 32px;
+}
+[data-openui-skin='chatgpt'] .openui-intelligent-button--size-sm {
+  height: 28px;
+  min-height: 28px;
+}
+[data-openui-skin='chatgpt'] .openui-intelligent-slider-range {
+  height: 24px;
+}
+/* Field labels are 14/20; check and radio labels read at body size. */
+[data-openui-skin='chatgpt'] .openui-label {
+  font-size: 14px;
+  line-height: 20px;
+}
+[data-openui-skin='chatgpt'] .openui-check-box-item-label {
+  font-size: 16px;
+  line-height: 26px;
+}
+/* Captions (muted sm text) use the DIL caption leading of 1.3. */
+[data-openui-skin='chatgpt'] .openui-intelligent-text--size-sm[style*='--openui-intelligent-muted'] {
+  line-height: 1.3;
+}
+[data-openui-skin='chatgpt'] .openui-check-box-item-container {
+  min-height: 0;
+}
+/* The DIL lays a described radio group out in one row: a 20px dot, a bold
+ * 16/26 label and a caption under it, 20px between options. */
+[data-openui-skin='chatgpt'] .openui-radio-group {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 20px;
+}
+[data-openui-skin='chatgpt'] .openui-radio-item-container {
+  width: auto;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 10px;
+}
+[data-openui-skin='chatgpt'] .openui-radio-item {
+  margin-top: 4px;
+}
+[data-openui-skin='chatgpt'] .openui-radio-item-content {
+  gap: 4px;
+}
+[data-openui-skin='chatgpt'] .openui-radio-item-label {
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 600;
+}
+[data-openui-skin='chatgpt'] .openui-radio-item-description {
+  font-size: 14px;
+  line-height: 1.3;
+  margin: 0;
+  color: var(--openui-intelligent-muted);
+}
+/* Described list items: a bold 16/26 heading and a caption set 16px under it,
+ * 12px between items, as the DIL list renders them. */
+[data-openui-skin='chatgpt'] .openui-intelligent-list:has(.openui-intelligent-list-row--rich) {
+  gap: 12px;
+}
+[data-openui-skin='chatgpt'] .openui-intelligent-list-row--rich .openui-intelligent-list-title {
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 600;
+}
+[data-openui-skin='chatgpt'] .openui-intelligent-list-row--rich .openui-intelligent-list-description {
+  font-size: 14px;
+  line-height: 1.3;
+  margin-top: 16px;
+}
+[data-openui-skin='chatgpt'] .openui-intelligent-list-row--rich .openui-intelligent-list-marker {
+  font-size: 16px;
+  line-height: 26px;
+  height: 26px;
+}
+/* DIL tables sit flush in the card: no frame or stripes, hairline row rules,
+ * 8px cells with the outer edges flush, 14/20 header and 12/16 body text. */
+[data-openui-skin='chatgpt'] .openui-table-container {
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+[data-openui-skin='chatgpt'] .openui-table-row {
+  background: none !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+[data-openui-theme='dark'] [data-openui-skin='chatgpt'] .openui-table-row,
+[data-openui-skin='chatgpt'][data-openui-theme='dark'] .openui-table-row {
+  border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+[data-openui-skin='chatgpt'] .openui-table-body .openui-table-row:last-child {
+  border-bottom: 0;
+}
+[data-openui-skin='chatgpt'] :is(.openui-table-head, .openui-table-cell) {
+  padding: 8px;
+  border: 0;
+}
+[data-openui-skin='chatgpt'] :is(.openui-table-head, .openui-table-cell):first-child {
+  padding-left: 0;
+}
+[data-openui-skin='chatgpt'] :is(.openui-table-head, .openui-table-cell):last-child {
+  padding-right: 0;
+}
+[data-openui-skin='chatgpt'] .openui-table-head {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--openui-intelligent-ink);
+}
+[data-openui-skin='chatgpt'] .openui-table-cell,
+[data-openui-skin='chatgpt'] .openui-table-cell .openui-intelligent-text {
+  font-size: 12px;
+  line-height: 16px;
+}
+[data-openui-skin='chatgpt'] .openui-table-head-content {
+  color: var(--openui-intelligent-ink);
+}
+/* DIL single-line fields are 40px pills with regular-weight text. */
+[data-openui-skin='chatgpt'] :is(.openui-input, .openui-select-trigger) {
+  border-radius: 9999px;
+  min-height: 40px;
+  font-weight: 400;
+  padding-inline: 16px;
+}
+[data-openui-skin='chatgpt'] .openui-intelligent-list-row--rich {
+  padding-bottom: 0;
+}
+[data-openui-skin='chatgpt'] .openui-intelligent-text code {
+  font-size: 0.93em;
+}
+[data-openui-skin='chatgpt'] .openui-intelligent-segmented-control,
+[data-openui-skin='chatgpt'] .openui-intelligent-segmented-control * {
+  font-size: 14px !important;
+}
+[data-openui-skin='chatgpt'] .openui-intelligent-segmented-control .openui-button {
+  height: 30px;
+}
+[data-openui-skin='chatgpt'] .openui-table-cell .openui-intelligent-text--size-xs {
+  font-size: 10px;
+  line-height: 12px;
+}
+[data-openui-skin='chatgpt'] textarea {
+  line-height: 20px;
+  padding-block: 10px;
+}
+/* DIL numbered lists use a plain "1." marker in the text colour, not a disc. */
+[data-openui-skin='chatgpt'] .openui-intelligent-list-marker--kind-number {
+  background: none !important;
+  color: var(--openui-intelligent-ink) !important;
+  width: 20px;
+  justify-content: flex-end;
+  border-radius: 0;
+}
+[data-openui-skin='chatgpt'] .openui-intelligent-list-marker--kind-number::after {
+  content: '.';
 }

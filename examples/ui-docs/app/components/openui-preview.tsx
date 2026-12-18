@@ -1,15 +1,15 @@
 import { library as intelligentUiLibrary, ThemeProvider } from '@openuidev/intelligent-ui-library';
 import { Renderer, type ActionEvent, type OpenUIError } from '@openuidev/react-lang';
-import { Check, ChevronDown, Copy, SquarePen, X } from 'lucide-react';
+import { VizdownLocaleProvider } from '@vizdown/react';
+import { Check, Code2, Copy, Eye, FileCode2, Monitor, Moon, SquarePen, Sun, X } from 'lucide-react';
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
-import { OPENUI_PROGRAMS, programCode } from '@/data/openui-programs';
+import { OPENUI_PROGRAMS, openuiSkin, programCode } from '@/data/openui-programs';
 import { programTitle } from '@/data/program-titles';
 import { docsLibrary } from '@/extensions/library';
 import { localizePath } from '@/lib/i18n';
 import { useLocale, useT } from '@/lib/messages';
 import { useDocumentTheme } from '@/lib/use-document-theme';
-import { Segmented } from './segmented';
 
 const CodeView = lazy(() => import('./code-view'));
 
@@ -39,11 +39,23 @@ export function OpenUIPreview({ id }: { id: string }) {
   const [themeChoice, setThemeChoice] = useState<ThemeChoice>('auto');
   const [notice, setNotice] = useState('');
   const [errors, setErrors] = useState<OpenUIError[]>([]);
-  const [sourceOpen, setSourceOpen] = useState(false);
+  const [tab, setTab] = useState<'preview' | 'code'>('preview');
+  const [codeMinHeight, setCodeMinHeight] = useState(0);
   const [sourceLoaded, setSourceLoaded] = useState(false);
   const [copied, setCopied] = useState(false);
+  // OpenUI fills `$state` defaults in an effect, so prerendered HTML and the first
+  // client frame would show readings computed from empty state. Mount the renderer
+  // on the client only, and reveal it once it has reported its first parse result
+  // (the same effect pass that initializes the state).
+  const [hydrated, setHydrated] = useState(false);
+  const [settled, setSettled] = useState(false);
+  useEffect(() => setHydrated(true), []);
 
   const mode = themeChoice === 'auto' ? siteTheme : themeChoice;
+  // The site theme is only known after the first effect, so the prerendered HTML and
+  // the first client frame say `auto` and the stage follows the `dark` class on <html>
+  // in CSS. It turns concrete in the same render that mounts the renderer.
+  const stageMode = hydrated ? mode : 'auto';
   const { title, note } = programTitle(id, locale);
 
   // Coming back from the playground: this card receives the morphing canvas.
@@ -93,31 +105,70 @@ export function OpenUIPreview({ id }: { id: string }) {
   }
 
   const entryState: PlaygroundEntryState = { from: location.pathname, preset: program.id };
+  const themeOptions = [
+    { value: 'auto' as const, label: t.theme.auto, Icon: Monitor },
+    { value: 'light' as const, label: t.theme.light, Icon: Sun },
+    { value: 'dark' as const, label: t.theme.dark, Icon: Moon },
+  ];
+
+  const showCode = () => {
+    // Keep the frame from jumping: the code panel opens at the preview's height.
+    const h = stageRef.current?.getBoundingClientRect().height ?? 0;
+    setCodeMinHeight(Math.min(Math.max(h - 46, 160), 560));
+    setSourceLoaded(true);
+    setTab('code');
+  };
 
   return (
-    <figure
-      id={`preview-${program.id}`}
-      className="vz-preview not-prose my-6 scroll-mt-24 overflow-hidden rounded-2xl border border-fd-border bg-fd-card transition-[border-color,box-shadow] duration-200 hover:border-fd-foreground/20 hover:shadow-sm"
-    >
-      <header className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2.5 border-b border-fd-border px-4 py-3">
-        <div className="min-w-0 flex-1 basis-60">
-          <figcaption className="text-sm font-semibold leading-snug text-fd-foreground">{title}</figcaption>
-          {note ? (
-            <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-fd-muted-foreground">{note}</p>
-          ) : null}
+    <div id={`preview-${program.id}`} className="ds-example not-prose scroll-mt-24">
+      <div className="ds-preview-bar">
+        <div role="tablist" aria-label={title} className="ds-seg">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'preview'}
+            onClick={() => setTab('preview')}
+          >
+            <Eye size={14} />
+            {t.preview.tabPreview}
+          </button>
+          <button type="button" role="tab" aria-selected={tab === 'code'} onClick={showCode}>
+            <Code2 size={14} />
+            {t.preview.tabCode}
+          </button>
         </div>
-        <div className="flex shrink-0 items-center gap-2">
-          <Segmented
-            size="xs"
-            ariaLabel={t.theme.label}
-            value={themeChoice}
-            onChange={setThemeChoice}
-            options={[
-              { value: 'auto', label: t.theme.auto },
-              { value: 'light', label: t.theme.light },
-              { value: 'dark', label: t.theme.dark },
-            ]}
-          />
+
+        <div className="ds-preview-bar__end">
+          <div
+            role="radiogroup"
+            aria-label={t.theme.label}
+            className="ds-stage-theme"
+            data-disabled={tab === 'code'}
+          >
+            {themeOptions.map(({ value, label, Icon }) => (
+              <button
+                key={value}
+                type="button"
+                role="radio"
+                aria-checked={themeChoice === value}
+                aria-label={label}
+                title={label}
+                onClick={() => setThemeChoice(value)}
+              >
+                <Icon size={14} />
+              </button>
+            ))}
+          </div>
+          <span aria-hidden className="ds-sep" />
+          <button
+            type="button"
+            onClick={handleCopy}
+            aria-label={copied ? t.preview.copied : t.preview.copySource}
+            title={copied ? t.preview.copied : t.preview.copySource}
+            className="ds-icon-btn"
+          >
+            {copied ? <Check size={14} /> : <Copy size={14} />}
+          </button>
           <Link
             to={`${localizePath('/playground', locale)}?preset=${encodeURIComponent(program.id)}`}
             state={entryState}
@@ -127,102 +178,93 @@ export function OpenUIPreview({ id }: { id: string }) {
               // Only the clicked card may carry the shared name; names must be unique per page.
               if (stageRef.current) stageRef.current.style.viewTransitionName = STAGE_TRANSITION_NAME;
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-fd-primary px-2.5 py-1 text-xs font-medium text-fd-primary-foreground transition-[opacity,transform] hover:opacity-90 active:scale-[0.97]"
+            className="ds-btn ds-btn--primary"
             title={t.preview.openInEditorTitle}
+            aria-label={t.preview.openInEditor}
           >
-            <SquarePen className="size-3.5" />
-            {t.preview.openInEditor}
+            <SquarePen size={14} />
+            <span className="ds-hide-sm">{t.preview.openInEditor}</span>
           </Link>
         </div>
-      </header>
-
-      <div
-        ref={stageRef}
-        data-theme={mode}
-        data-openui-theme={mode}
-        data-mode={mode}
-        className="vz-stage px-4 py-5 sm:px-6 sm:py-6"
-      >
-        <ThemeProvider mode={mode}>
-          <Renderer
-            response={code}
-            library={docsLibrary}
-            isStreaming={false}
-            onAction={onAction}
-            onError={setErrors}
-          />
-        </ThemeProvider>
       </div>
 
-      {notice ? (
-        <div className="vz-bar flex items-center justify-between gap-3 border-t border-fd-border bg-fd-secondary/50 text-fd-foreground">
-          <span className="min-w-0 truncate">
-            <span className="mr-1.5 font-medium text-fd-muted-foreground">{t.preview.action}</span>
-            {notice}
-          </span>
-          <button
-            type="button"
-            onClick={() => setNotice('')}
-            aria-label={t.preview.close}
-            className="rounded p-0.5 text-fd-muted-foreground transition-colors hover:bg-fd-accent hover:text-fd-foreground"
-          >
-            <X className="size-3.5" />
-          </button>
-        </div>
-      ) : null}
-
-      {errors.length > 0 ? (
-        <ul className="vz-bar space-y-0.5 border-t border-red-500/20 bg-red-500/10 text-red-600 dark:text-red-400">
-          {errors.map((e, i) => (
-            <li key={i}>{e.message}</li>
-          ))}
-        </ul>
-      ) : null}
-
-      <div className="border-t border-fd-border">
-        <div className="flex items-center justify-between pr-2">
-          <button
-            type="button"
-            aria-expanded={sourceOpen}
-            onClick={() => {
-              setSourceLoaded(true);
-              setSourceOpen((v) => !v);
-            }}
-            className="flex flex-1 items-center gap-1.5 px-4 py-2.5 text-left text-xs font-medium text-fd-muted-foreground transition-colors hover:text-fd-foreground"
-          >
-            <ChevronDown
-              className={`size-3.5 transition-transform duration-200 ${sourceOpen ? 'rotate-0' : '-rotate-90'}`}
-            />
-            {t.preview.source}
-          </button>
-          <button
-            type="button"
-            onClick={handleCopy}
-            className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs text-fd-muted-foreground transition-colors hover:bg-fd-accent hover:text-fd-foreground"
-          >
-            {copied ? <Check className="size-3.5 text-emerald-500" /> : <Copy className="size-3.5" />}
-            {copied ? t.preview.copied : t.preview.copy}
-          </button>
-        </div>
-        <div className="vz-collapse" data-open={sourceOpen}>
-          <div className="overflow-hidden">
-            <div className="border-t border-fd-border bg-fd-background">
-              {sourceLoaded ? (
-                <Suspense
-                  fallback={
-                    <pre className="max-h-[420px] overflow-auto p-4 font-mono text-[12.5px] leading-relaxed text-fd-muted-foreground">
-                      {code}
-                    </pre>
-                  }
-                >
-                  <CodeView code={code} dark={siteTheme === 'dark'} />
-                </Suspense>
-              ) : null}
+      <div hidden={tab !== 'preview'}>
+        <div
+          ref={stageRef}
+          data-theme={stageMode}
+          data-openui-theme={stageMode}
+          data-openui-skin={openuiSkin(program.id)}
+          data-mode={stageMode}
+          className="ds-stage"
+        >
+          {hydrated ? (
+            <div style={settled ? undefined : { visibility: 'hidden' }}>
+              <VizdownLocaleProvider locale={locale}>
+                <ThemeProvider mode={mode}>
+                  <Renderer
+                    response={code}
+                    library={docsLibrary}
+                    isStreaming={false}
+                    onAction={onAction}
+                    onError={setErrors}
+                    onParseResult={() => setSettled(true)}
+                  />
+                </ThemeProvider>
+              </VizdownLocaleProvider>
             </div>
+          ) : (
+            <div aria-busy="true" className="vz-skeleton" style={{ height: 160, borderRadius: 16 }} />
+          )}
+        </div>
+
+        {notice ? (
+          <div className="ds-example__bar">
+            <span className="min-w-0 truncate">
+              <span className="mr-1.5 font-medium text-fd-muted-foreground">{t.preview.action}</span>
+              {notice}
+            </span>
+            <button
+              type="button"
+              onClick={() => setNotice('')}
+              aria-label={t.preview.close}
+              className="ds-icon-btn"
+              style={{ width: 22, height: 22 }}
+            >
+              <X size={13} />
+            </button>
+          </div>
+        ) : null}
+
+        {errors.length > 0 ? (
+          <ul className="ds-example__bar ds-example__bar--error block space-y-0.5">
+            {errors.map((e, i) => (
+              <li key={i}>{e.message}</li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+
+      {sourceLoaded ? (
+        <div hidden={tab !== 'code'} className="ds-code vz-fade-in">
+          <div className="ds-code__head">
+            <span className="ds-code__file">
+              <FileCode2 size={14} />
+              {program.id}.openui
+            </span>
+            <button type="button" onClick={handleCopy} className="ds-btn ds-btn--ghost" style={{ height: 28, fontSize: 12.5 }}>
+              {copied ? <Check size={13} /> : <Copy size={13} />}
+              {copied ? t.preview.copied : t.preview.copy}
+            </button>
+          </div>
+          <div className="ds-code__body" style={{ minHeight: codeMinHeight }}>
+            <Suspense fallback={<pre className="ds-code__fallback">{code}</pre>}>
+              <CodeView code={code} dark={siteTheme === 'dark'} maxHeight="560px" />
+            </Suspense>
           </div>
         </div>
-      </div>
-    </figure>
+      ) : null}
+      {note ? <p className="ds-example__note">{note}</p> : null}
+    </div>
   );
 }
 

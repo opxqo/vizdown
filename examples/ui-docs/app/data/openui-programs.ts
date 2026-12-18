@@ -3,6 +3,8 @@
 import { DIAGRAM_PROGRAMS } from './diagram-programs';
 import { MERMAID_PROGRAMS } from './mermaid-programs';
 import { CHART_PROGRAMS } from './chart-programs';
+import { GENUI_PROGRAMS } from './genui-programs';
+import { COMPOSE_PROGRAMS } from './compose-programs';
 
 export interface OpenUIProgram {
   id: string;
@@ -17,6 +19,14 @@ export interface OpenUIProgram {
 export function programCode(program: OpenUIProgram | undefined, locale: string): string {
   if (!program) return '';
   return locale === 'zh' && program.codeZh ? program.codeZh : program.code;
+}
+
+/**
+ * Theme scope for a preset's stage. The Generative UI showcase (genui-*) replicates
+ * ChatGPT's reply, so it renders with that reply's color tokens (see app.css).
+ */
+export function openuiSkin(id: string | undefined): string | undefined {
+  return id?.startsWith('genui-') ? 'chatgpt' : undefined;
 }
 
 const bridge =
@@ -299,4 +309,6 @@ capabilities = {kind: "row", tone: "green", items: [{title: "LLM", subtitle: "Mo
   ...DIAGRAM_PROGRAMS,
   ...MERMAID_PROGRAMS,
   ...CHART_PROGRAMS,
+  ...GENUI_PROGRAMS,
+  ...COMPOSE_PROGRAMS,
 };

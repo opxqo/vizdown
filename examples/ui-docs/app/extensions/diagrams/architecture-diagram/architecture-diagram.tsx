@@ -1,8 +1,7 @@
 import { defineComponent } from '@openuidev/react-lang';
 import { z } from 'zod';
-import type { DiagramEdge, DiagramGroup, DiagramNode, DiagramSpec } from './diagram/schema';
-import { SemanticDiagramRenderer } from './diagram/semantic-diagram';
-import type { DiagramTone } from './diagram/themes';
+import type { DiagramEdge, DiagramGroup, DiagramNode, DiagramSpec, DiagramTone } from '@vizdown/spec';
+import { SemanticDiagramRenderer } from '@vizdown/react/extensions';
 
 const toneSchema = z
   .enum(['neutral', 'blue', 'purple', 'green', 'amber', 'rose'])

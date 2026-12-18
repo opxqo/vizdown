@@ -4,9 +4,12 @@ import { Link } from 'react-router';
 import { DIAGRAM_PRESETS } from '@/data/diagram-presets';
 import { localizePath } from '@/lib/i18n';
 import { useLocale } from '@/lib/messages';
-import type { DiagramSpec } from './schema';
-import { SemanticDiagramRenderer } from './semantic-diagram';
-import { DIAGRAM_THEMES, THEME_LIST, type DiagramThemeId, type EdgeStyle } from './themes';
+import type { DiagramSpec, DiagramThemeId, EdgeStyle } from '@vizdown/spec';
+import {
+  DIAGRAM_THEME_LIST as THEME_LIST,
+  DIAGRAM_THEMES,
+  SemanticDiagramRenderer,
+} from '@vizdown/react/extensions';
 
 const PRESET_COLORS = [
   { labelZh: '蓝色', labelEn: 'Blue', hex: '#3b82f6' },

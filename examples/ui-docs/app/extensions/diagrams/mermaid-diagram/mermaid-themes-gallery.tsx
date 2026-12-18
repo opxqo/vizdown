@@ -1,6 +1,5 @@
 import { useLocale } from '@/lib/messages';
-import { MermaidDiagramRenderer } from './mermaid-diagram';
-import { MERMAID_GALLERY_PRESETS } from './themes';
+import { MERMAID_GALLERY_PRESETS, MermaidDiagramRenderer } from '@vizdown/react/extensions';
 
 const SAMPLE_FLOW = `flowchart TD
     U[User Request] --> A{Agent Planner}

@@ -1,4 +1,4 @@
-import type { InteractiveChartSpec } from '@/extensions/charts/schema';
+import type { InteractiveChartSpec } from '@vizdown/spec';
 
 export type ChartCategory = 'native' | 'statistical' | 'business' | 'multidimensional' | 'scientific' | 'interactive';
 

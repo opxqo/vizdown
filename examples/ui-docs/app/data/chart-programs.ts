@@ -1,4 +1,4 @@
-import { serializeChartToOpenUI } from '@/extensions/charts/serialize';
+import { serializeChartToOpenUI } from '@vizdown/react/extensions';
 import { CHART_PRESETS } from './chart-presets';
 
 export interface ChartDemoProgram {

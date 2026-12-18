@@ -1,4 +1,4 @@
-import type { DiagramSpec } from '@/extensions/diagram/schema';
+import type { DiagramSpec } from '@vizdown/spec';
 
 export interface DiagramPreset {
   index: string;

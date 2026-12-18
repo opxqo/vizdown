@@ -1,7 +1,6 @@
 import { useLocale } from '@/lib/messages';
-import { InteractiveChartRenderer } from './interactive-chart';
-import type { InteractiveChartSpec } from './schema';
-import { CHART_THEME_META } from './themes';
+import type { InteractiveChartSpec } from '@vizdown/spec';
+import { CHART_THEME_META, InteractiveChartRenderer } from '@vizdown/react/extensions';
 
 const SAMPLE: InteractiveChartSpec = {
   chartType: 'groupedBar',

@@ -1,7 +1,6 @@
-import type { DiagramSpec } from './schema';
+import type { DiagramSpec } from '@vizdown/spec';
+import { DIAGRAM_THEME_LIST as THEME_LIST, SemanticDiagramRenderer } from '@vizdown/react/extensions';
 import { useLocale } from '@/lib/messages';
-import { SemanticDiagramRenderer } from './semantic-diagram';
-import { THEME_LIST } from './themes';
 
 const SAMPLE_SPEC_ZH: DiagramSpec = {
   layout: 'hierarchy',

@@ -1,19 +1,23 @@
 import { createParser } from '@openuidev/lang-core';
 import { createLibrary, defineComponent } from '@openuidev/react-lang';
 import { describe, expect, it } from 'vitest';
-import { CHART_PRESETS } from '../../data/chart-presets';
+import { CHART_PRESETS } from '../../../data/chart-presets';
+import {
+  CHART_THEMES,
+  CHART_TYPES,
+  interactiveChartPropsSchema,
+} from '@vizdown/spec';
 import {
   WIDGET_TYPES,
+  chartToTable,
   compileChartOption,
   computeDashboardStats,
   fiveNumber,
   histogramBins,
+  resolveChartTokens,
+  serializeChartToOpenUI,
   simulateConcurrency,
-} from './compile-option';
-import { CHART_THEMES, CHART_TYPES, interactiveChartPropsSchema } from './schema';
-import { serializeChartToOpenUI } from './serialize';
-import { chartToTable } from './table';
-import { resolveChartTokens } from './themes';
+} from '@vizdown/react/extensions';
 
 const chartOnlyLibrary = createLibrary({
   components: [
